@@ -62,6 +62,24 @@ vi) Appendix A en Appendix B
       - Afleiding Fermi energie $\epsilon_F > 0$
     - 11.2:
       - Afleiding Toestandsvergelijking ideaal Fermi gas
+    - 11.3:
+      - Contributie elektronen aan de warmtecapaciteit van een metaal
+    - 11.4:
+      - $\mu_+ (N_+,T,V) = \mu_- (N_-,T,V)$ bij thermisch evenwicht.
+      - Kleine magnetisatie $P$ (Pauli paramagnetisme)
+    - 11.5:
+      - Toestandsvergelijking $M(R)$ van witte dwergen (Sterrenkunde AHH afleiding)
+  - H12:
+    - 12.1:
+      -
+    - 12.2:
+      -
+    - 12.3:
+      -
+    - 12.4:
+      -
+    - 12.5:
+      -
 
 
 # Statistische Fysica: theorievragen en bewijzen 2012–2025

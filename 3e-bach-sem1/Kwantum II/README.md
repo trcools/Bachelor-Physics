@@ -1,8 +1,12 @@
 # Kwantummechanica II (Quantum Mechanics II)
 
-Lecture notes, theoretical proofs, problem sets, and past examination problems for **Kwantummechanica II** (3rd Bachelor Physics & Astronomy).
+## Tips werkcollege's
 
----
+Variatonele methode; de oefeningen van H4 en 5 zijn een grote hint vooor het examen!
+
+Sferische harmonieken niet vanbuiteen te leren, wel is $Y_{00}(\Omega) = \frac{1}{\sqrt{4\pi}}$ is handig vanbuiten te leren.
+
+**Grote tip**: $\sqrt{1+x} \approx 1 + \frac{x}{2} + O(x^2)$
 
 ## 📂 Directory Structure
 
