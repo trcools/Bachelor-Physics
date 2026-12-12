@@ -1,4 +1,18 @@
-Reminder voor mezelf: Maak zeker nog de "voor de lezer" oefeningen op de powerpoints en bewijis alle stellingen uit de cursus.
+Reminder voor mezelf: Maak zeker nog de "voor de lezer" oefeningen op de powerpoints en bewijs alle stellingen uit de cursus.
+
+## Belangrijke Opmerkingen
+
+> 10 graden celsius is niet 2 keer zo warm als 5 graden celsius.
+
+> $\bar{f} = f(\bar{x})$ is niet altijd waar. Het is enkel waar voor lineaire functies. Voor niet-lineaire functies kan dit niet gegarandeerd worden!
+
+> De mediaan wordt nauwelijks beïnvloed door extreme waarden.
+
+> De standaardafwijkinng $\sigma = \sqrt{V(x)}$ heeft dezelfde dimensie als $x$.
+
+> Nadeel covariantie: heeft een dimensie.
+> Oplossing: Correlatiecoëfficiënt $\rho = \frac{Cov(X,Y)}{\sigma_X \sigma_Y}$ invoeren (heeft geen dimensie).
+
 
 Het lange bewijs van stelling 5.2.2 heb ik nog even achterwege gelaten (kom hier zekeer nog op terug!)
 
