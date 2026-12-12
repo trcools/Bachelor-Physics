@@ -151,11 +151,17 @@ De correlatieco\"effici\"ent geeft enkel aan in welke mate er een \textbf{lineai
 \item $\sum P(\omega_i) = 1$, waarbij de som loopt over alle exclusieve evenementen.
 \end{enumerate}
 \end{res}
+\begin{proof}
+  \textbf{Axioma's zijn niet te bewijzen!}
+\end{proof}
 
 \begin{res}{Theorem}{2.2.1}
 \restitle{De wet van grote getallen}
 De waargenomen frequenties van de gegevens komen hier niet perfect mee overeen. Maar, naarmate de grootte $n$ van de steekproef toeneemt middelen de toevallige fluctuaties meer en meer uit en de waargenomen frequenties neigen naar de theoretische waarschijnlijkheden voor $n\to\infty$.
 \end{res}
+\begin{proof}
+  \textbf{Deze wet is niet te bewijzen maar eerder een soort postulaat I guess?}
+\end{proof}
 
 \begin{res}{Stelling}{2.2.1}
 Vermits $P(X\in[x_1,x_2])$ een waarschijnlijkheid is, wordt de waarschijnlijkheidsdichtheid $f_X(x)$ gedefinieerd zodat de toevallige variabele $X$ met zekerheid een waarde aanneemt tussen $-\infty$ en $+\infty$:
@@ -163,10 +169,17 @@ Vermits $P(X\in[x_1,x_2])$ een waarschijnlijkheid is, wordt de waarschijnlijkhei
 P(-\infty < X < +\infty) = \int_{-\infty}^{+\infty} f_X(x)\,dx = 1.
 \]
 \end{res}
+\begin{proof}
+  De rieman-som wordt een rieman-integraal voor stapgroottes gaande naar nul.
+  Dan volgt uit Theorem 2.1.1 het derde puntje dat de totale som gelijk moet zijn aan 1.
+\end{proof}
 
 \begin{res}{Stelling}{2.2.2}
 De cumulatieve verdeling neemt waarden aan die monotoon (continue verdeling) of in stapjes (discrete verdeling) van 0 naar 1 gaan voor $X$ gaande van $-\infty$ tot $+\infty$.
 \end{res}
+\begin{proof}
+  Volgt rechtsreeks uit de definitie van de cumulatieve verdeling
+\end{proof}
 
 \begin{res}{Stelling}{2.2.3}
 De verwachtingswaarde van een lineaire functie $g(X) = aX+b$, met $a$ en $b$ constanten, is:
@@ -174,6 +187,14 @@ De verwachtingswaarde van een lineaire functie $g(X) = aX+b$, met $a$ en $b$ con
 \langle g\rangle = a\langle X\rangle + b.
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle g(X)\rangle
+    &= \int_{-\infty}^{+ \infty} (aX+b)f_X(x)dx\\
+    &= a\int_{-\infty}^{+ \infty} Xf_X(x)dx + b\int_{-\infty}^{+ \infty} f_X(x)dx\\
+    &= a\langle X\rangle + b
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{2.2.4}
 De verwachtingswaarde van een som is de som van de verwachtingswaarden:
@@ -186,13 +207,30 @@ Anderzijds geldt dit niet noodzakelijk voor een product. In het algemeen zal
 \]
 tenzij $f$ en $g$ \textit{onafhankelijk} zijn.
 \end{res}
+\begin{proof}
+  \textbf{Het bewijs wordt eigenlijk al gegeven in de stelling.}
+  Als 2 functies onafhankelijk zijn geldt: \(\operatorname{cov}(f,g) = 0\).
+  Zo vinden we dat dan \(\overline{fg} = \bar f \bar g\) moet gelden.
+\end{proof}
+
 
 \begin{res}{Stelling}{2.2.5}
-Als deze bestaat, is de $n$-de afleiding van $M_X(t)$ in $t=0$ het $n$-de moment:
+Als deze momentgenererende functie Eq.(2.17) bestaat, is de $n$-de afleiding van $M_X(t)$ in $t=0$ het $n$-de moment:
 \[
 \mu_n' = \langle X^n\rangle = \left.\frac{d^n M_X(t)}{dt^n}\right|_{t=0}.
 \]
 \end{res}
+\begin{proof}
+ \(M_X(t) = \int_{-\infty}^{+\infty}e^{tX}f(X)dX\).
+
+ \begin{align*}
+  \left.\frac{d^n M_X(t)}{dt^n}\right|_{t=0}
+  = \left.\frac{d^n \int_{-\infty}^{+\infty}e^{tX}f(X)dX}{dt^n}\right|_{t=0}
+  = \left.\int_{-\infty}^{+\infty}X^ne^{tX}f(X)dX \right|_{t=0}
+  = \int_{-\infty}^{+\infty}X^nf(X)dX
+  = \mu_n'
+ \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{2.2.6}
 Stel dat $X$ en $Y$ twee onafhankelijke toevallige variabelen zijn, met respectieve karakteristieke functies $\phi_X(t)$ en $\phi_Y(t)$. De karakteristieke functie van de som $Z=X+Y$ is
@@ -200,6 +238,16 @@ Stel dat $X$ en $Y$ twee onafhankelijke toevallige variabelen zijn, met respecti
 \phi_{X+Y}(t) = \phi_X(t)\cdot\phi_Y(t).
 \]
 \end{res}
+\begin{proof}
+  Dat twee toevallige variabelen onafhankelijk zijn, wilt zeggen dat \(\overline{XY} = \bar X \bar Y\).
+  \begin{align*}
+    \phi_{X+Y}(t)
+    &=  \int_{-\infty}^{+\infty}e^{it(X+Y)}f(X+Y)d(X+Y)\\
+    &=  \int_{-\infty}^{+\infty}e^{itX}e^{itY}f(X+Y)d(X+Y)\\
+    &= \int_{-\infty}^{+\infty}e^{itX} f(X+Y)d(X+Y) \int_{-\infty}^{+\infty}e^{itY}f(X+Y)d(X+Y)\\
+    &= \phi_X(t)\cdot\phi_Y(t)
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{2.3.1}
 Vermits $X$ en $Y$ zeker een waarde moeten aannemen hebben we de normalisatie voorwaarde:
@@ -208,10 +256,17 @@ Vermits $X$ en $Y$ zeker een waarde moeten aannemen hebben we de normalisatie vo
 \]
 waarin $S$ het gebied (oppervlak) is waarbinnen $f_{XY}$ bestaat.
 \end{res}
+\begin{proof}
+  \textbf{Ik denk niet dat dit te bewijzen valt, maar gepostuleerd wordt.}
+\end{proof}
 
 \begin{res}{Stelling}{2.3.2}
 Indien $\vec X$ een vector van \textbf{onafhankelijke} toevallige variabelen is, dan zijn de matrices (covariantiematrix $\mathbf V$ en correlatiematrix $\rho$) diagonaal.
 \end{res}
+\begin{proof}
+  In dat geval is elke \(\rho_{ij} = 0\) met \(i\neq j\). \(\rho_{ii} = 1\) en \(\sigma_ii = \sigma_i^2\) is algemeen geldig.
+  Bijgevolg geldt het gestelde.
+\end{proof}
 
 \begin{res}{Stelling}{2.3.3}
 De continue toevallige variabelen zijn \textbf{onafhankelijk} indien hun gezamenlijke verdeling het product is van de marginale verdelingen van $X$ en $Y$:
@@ -220,6 +275,9 @@ f_{XY}(x,y) = f_X(x)\,f_Y(y) \qquad \forall (x,y)\in S.
 \]
 Anders spreken we over afhankelijke variabelen.
 \end{res}
+\begin{proof}
+  Dit volgt uit dat voor onafhankelijke functies geldt dat \(\overline{fg}= \bar f \bar g\) voor het infinitesimaal geval.
+\end{proof}
 
 %===================================================================
 \section{Belangrijke verdelingen}

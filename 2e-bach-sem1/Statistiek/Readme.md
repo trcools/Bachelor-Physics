@@ -13,6 +13,7 @@ Reminder voor mezelf: Maak zeker nog de "voor de lezer" oefeningen op de powerpo
 > Nadeel covariantie: heeft een dimensie.
 > Oplossing: Correlatiecoëfficiënt $\rho = \frac{Cov(X,Y)}{\sigma_X \sigma_Y}$ invoeren (heeft geen dimensie).
 
+> De waarschijnlijkheid om de hoek tussen 80 en 90 graden te vinden is niet hetzelfde als de waarschijnlijkheid om de hoek tussen 10 en 20 graden te vinden wanneer de meting eenn hoekafhankelijkheid heeft van bv $\sin(\theta)$. (Niet-Triviale transformatie van de $\theta$ naar $\sin(\theta)$.)
 
 Het lange bewijs van stelling 5.2.2 heb ik nog even achterwege gelaten (kom hier zekeer nog op terug!)
 
