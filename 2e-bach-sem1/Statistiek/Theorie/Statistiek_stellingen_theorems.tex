@@ -57,10 +57,16 @@ Dit document bevat mijn bewijzen van de stellingen uit de cursus.
 \begin{res}{Stelling}{1.2.1}
 De logaritme van het meetkundig gemiddelde is het rekenkundig gemiddelde van de afzonderlijke logaritmen.
 \end{res}
+\begin{proof}
+  \(\log(g) = \log\left(\left(\prod_{i=1}^{N}x_i\right)^\frac{1}{N}\right) = \frac{1}{N}\sum_{i=1}^{N}\log(x_i) = \overline{\log(x)}\)
+\end{proof}
 
 \begin{res}{Stelling}{1.2.2}
 Voor continue gegevens vind je de modus door de verdeling te differenti\"eren en gelijk te stellen aan 0.
 \end{res}
+\begin{proof}
+  Je kan dit gewoon zien als de afgeleide van een gaussische verdeling dat bij de populairste waarde de afgeleide 0 is.
+\end{proof}
 
 \begin{res}{Stelling}{1.2.3}
 De variantie is het gemiddelde van de kwadraten min het kwadraat van het gemiddelde:
@@ -68,10 +74,25 @@ De variantie is het gemiddelde van de kwadraten min het kwadraat van het gemidde
 V(x) \equiv \frac{1}{N}\sum_i (x_i-\bar x)^2 \;=\; \frac{1}{N}\sum_i x_i^2 - \left(\frac{1}{N}\sum_i x\right)^2 \;=\; \overline{x^2} - \bar x^2.
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+    V(x) &\equiv \frac{1}{N}\sum_i (x_i-\bar x)^2
+    = \frac{1}{N}\sum_i (x_i^2 -2 x_i \bar x + \bar x ^2)\\
+    &=  \frac{1}{N}\sum_i x_i^2 - \frac{2\bar x}{N}\sum_i x_i  + \frac{\bar x^2}{N}\sum_i 1
+    =  \frac{1}{N}\sum_i x_i^2 - \frac{2}{N^2}\sum_i x_i^2  + \bar x^2 \\
+    &=   \frac{1}{N}\sum_i x_i^2 - \frac{2}{N^2}\sum_i x_i^2  + \frac{1}{N^2}\sum_i x_i^2 \\
+    &= \frac{1}{N}\sum_i x_i^2 - \left(\frac{1}{N}\sum_i x\right)^2
+    = \overline{x^2} - \bar x^2
+  \end{align*}
+
+\end{proof}
 
 \begin{res}{Stelling}{1.2.4}
 De Volle Breedte op Halve Hoogte van een Gaussische verdeling is $2.35\,\sigma$.
 \end{res}
+\begin{proof}
+  \textbf{Zal ik later nog op terug keren als we de gaussische verdeling definiëren.}
+\end{proof}
 
 \begin{res}{Stelling}{1.3.1}
 De covariantie is een triviale uitbreiding van de univariabele variantie. De variantie is niets anders dan de covariantie van een variabele met zichzelf:
@@ -79,14 +100,44 @@ De covariantie is een triviale uitbreiding van de univariabele variantie. De var
 V(x) \;=\; \mathrm{cov}(x,x).
 \]
 \end{res}
+\begin{proof}
+  \(\operatorname{cov}(x,x) =  \frac{1}{N}\sum_{i-1}^{N}(x_i-\bar{x})(x_i-\bar{x}) = \frac{1}{N}\sum_{i-1}^{N}(x_i-\bar{x})^2 = V(x)\)
+\end{proof}
 
 \begin{res}{Stelling}{1.3.2}
 $\rho$ is een getal (zonder eenheid) dat begrensd is door $-1$ en $+1$.
 \end{res}
+\begin{proof}
+  \textbf{Intuïtief}: De uiterste waarden zijn indien \(x = y\) of \(x = -1\) die geven \(\rho =\pm1\).
+  \begin{align*}
+    \rho
+    &= \frac{\operatorname{cov}(X,Y)}{\sigma_X \sigma_Y}
+    = \frac{\frac{1}{N}\sum_{i-1}^{N}(x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\left(\frac{1}{N}\sum_{i-1}^{N}(x_i-\bar{x})^2\right) \left(\frac{1}{N}\sum_{i-1}^{N}(y_i-\bar{y})^2\right)}}\\
+    &= \frac{\frac{1}{N}\sum_{i-1}^{N}(x_i-\bar{x})(y_i-\bar{y})}{(\overline{x^2} - \bar x^2)(\overline{y^2} - \bar y^2)}\\
+  \end{align*}
+
+  We werken de teller verder uit:
+  \begin{align*}
+    \frac{1}{N}\sum_{i-1}^{N}(x_i-\bar{x})(y_i-\bar{y})
+    &= \frac{1}{N}\sum_{i-1}^{N}  \left(x_iy_i + \bar x \bar y -  x_i \bar y - y_i \bar x\right)\\
+    &=\frac{1}{N}\sum_{i-1}^{N} x_iy_i + \frac{1}{N}\sum_{i-1}^{N} \bar x \bar y - \frac{1}{N}\sum_{i-1}^{N} x_i \bar y - \frac{1}{N}\sum_{i-1}^{N} y_i \bar x\\
+    &=\frac{1}{N}\sum_{i-1}^{N} x_iy_i + \frac{\bar x \bar y }{N}\sum_{i-1}^{N} 1- \frac{\bar y}{N}\sum_{i-1}^{N} x_i  - \frac{\bar x}{N}\sum_{i-1}^{N} y_i \\
+    &=\frac{1}{N}\sum_{i-1}^{N} x_iy_i + \bar x \bar y - \bar y \bar x  - \bar x \bar y \\
+    &=\frac{1}{N}\sum_{i-1}^{N} x_iy_i - \bar x \bar y = \overline{xy} - \bar x \bar y\\
+  \end{align*}
+
+  We hebben nu:
+  \[\rho  = \frac{\overline{xy} - \bar x \bar y}{(\overline{x^2} - \bar x^2)(\overline{y^2} - \bar y^2)}\]
+
+  \textbf{Hier zit ik nog vast!} Tip: Cauchy-Shwarts gebruiken.
+\end{proof}
 
 \begin{res}{Stelling}{1.3.3}
 De correlatieco\"effici\"ent geeft enkel aan in welke mate er een \textbf{lineair verband} is tussen twee variabelen.
 \end{res}
+\begin{proof}
+  \textbf{Intuïtief}: Dit komt doordat er geen gewichtsfactoren kunnen worden meegegeven met de covariantie. Alle gewichtsfactoren even groot \(\implies\) lineair verband.
+\end{proof}
 
 %===================================================================
 \section{Theoretische distributies}
@@ -100,11 +151,17 @@ De correlatieco\"effici\"ent geeft enkel aan in welke mate er een \textbf{lineai
 \item $\sum P(\omega_i) = 1$, waarbij de som loopt over alle exclusieve evenementen.
 \end{enumerate}
 \end{res}
+\begin{proof}
+  \textbf{Axioma's zijn niet te bewijzen!}
+\end{proof}
 
 \begin{res}{Theorem}{2.2.1}
 \restitle{De wet van grote getallen}
 De waargenomen frequenties van de gegevens komen hier niet perfect mee overeen. Maar, naarmate de grootte $n$ van de steekproef toeneemt middelen de toevallige fluctuaties meer en meer uit en de waargenomen frequenties neigen naar de theoretische waarschijnlijkheden voor $n\to\infty$.
 \end{res}
+\begin{proof}
+  \textbf{Deze wet is niet te bewijzen maar eerder een soort postulaat I guess?}
+\end{proof}
 
 \begin{res}{Stelling}{2.2.1}
 Vermits $P(X\in[x_1,x_2])$ een waarschijnlijkheid is, wordt de waarschijnlijkheidsdichtheid $f_X(x)$ gedefinieerd zodat de toevallige variabele $X$ met zekerheid een waarde aanneemt tussen $-\infty$ en $+\infty$:
@@ -112,10 +169,17 @@ Vermits $P(X\in[x_1,x_2])$ een waarschijnlijkheid is, wordt de waarschijnlijkhei
 P(-\infty < X < +\infty) = \int_{-\infty}^{+\infty} f_X(x)\,dx = 1.
 \]
 \end{res}
+\begin{proof}
+  De rieman-som wordt een rieman-integraal voor stapgroottes gaande naar nul.
+  Dan volgt uit Theorem 2.1.1 het derde puntje dat de totale som gelijk moet zijn aan 1.
+\end{proof}
 
 \begin{res}{Stelling}{2.2.2}
 De cumulatieve verdeling neemt waarden aan die monotoon (continue verdeling) of in stapjes (discrete verdeling) van 0 naar 1 gaan voor $X$ gaande van $-\infty$ tot $+\infty$.
 \end{res}
+\begin{proof}
+  Volgt rechtsreeks uit de definitie van de cumulatieve verdeling
+\end{proof}
 
 \begin{res}{Stelling}{2.2.3}
 De verwachtingswaarde van een lineaire functie $g(X) = aX+b$, met $a$ en $b$ constanten, is:
@@ -123,6 +187,14 @@ De verwachtingswaarde van een lineaire functie $g(X) = aX+b$, met $a$ en $b$ con
 \langle g\rangle = a\langle X\rangle + b.
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle g(X)\rangle
+    &= \int_{-\infty}^{+ \infty} (aX+b)f_X(x)dx\\
+    &= a\int_{-\infty}^{+ \infty} Xf_X(x)dx + b\int_{-\infty}^{+ \infty} f_X(x)dx\\
+    &= a\langle X\rangle + b
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{2.2.4}
 De verwachtingswaarde van een som is de som van de verwachtingswaarden:
@@ -135,13 +207,30 @@ Anderzijds geldt dit niet noodzakelijk voor een product. In het algemeen zal
 \]
 tenzij $f$ en $g$ \textit{onafhankelijk} zijn.
 \end{res}
+\begin{proof}
+  \textbf{Het bewijs wordt eigenlijk al gegeven in de stelling.}
+  Als 2 functies onafhankelijk zijn geldt: \(\operatorname{cov}(f,g) = 0\).
+  Zo vinden we dat dan \(\overline{fg} = \bar f \bar g\) moet gelden.
+\end{proof}
+
 
 \begin{res}{Stelling}{2.2.5}
-Als deze bestaat, is de $n$-de afleiding van $M_X(t)$ in $t=0$ het $n$-de moment:
+Als deze momentgenererende functie Eq.(2.17) bestaat, is de $n$-de afleiding van $M_X(t)$ in $t=0$ het $n$-de moment:
 \[
 \mu_n' = \langle X^n\rangle = \left.\frac{d^n M_X(t)}{dt^n}\right|_{t=0}.
 \]
 \end{res}
+\begin{proof}
+ \(M_X(t) = \int_{-\infty}^{+\infty}e^{tX}f(X)dX\).
+
+ \begin{align*}
+  \left.\frac{d^n M_X(t)}{dt^n}\right|_{t=0}
+  = \left.\frac{d^n \int_{-\infty}^{+\infty}e^{tX}f(X)dX}{dt^n}\right|_{t=0}
+  = \left.\int_{-\infty}^{+\infty}X^ne^{tX}f(X)dX \right|_{t=0}
+  = \int_{-\infty}^{+\infty}X^nf(X)dX
+  = \mu_n'
+ \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{2.2.6}
 Stel dat $X$ en $Y$ twee onafhankelijke toevallige variabelen zijn, met respectieve karakteristieke functies $\phi_X(t)$ en $\phi_Y(t)$. De karakteristieke functie van de som $Z=X+Y$ is
@@ -149,6 +238,16 @@ Stel dat $X$ en $Y$ twee onafhankelijke toevallige variabelen zijn, met respecti
 \phi_{X+Y}(t) = \phi_X(t)\cdot\phi_Y(t).
 \]
 \end{res}
+\begin{proof}
+  Dat twee toevallige variabelen onafhankelijk zijn, wilt zeggen dat \(\overline{XY} = \bar X \bar Y\).
+  \begin{align*}
+    \phi_{X+Y}(t)
+    &=  \int_{-\infty}^{+\infty}e^{it(X+Y)}f(X+Y)d(X+Y)\\
+    &=  \int_{-\infty}^{+\infty}e^{itX}e^{itY}f(X+Y)d(X+Y)\\
+    &= \int_{-\infty}^{+\infty}e^{itX} f(X+Y)d(X+Y) \int_{-\infty}^{+\infty}e^{itY}f(X+Y)d(X+Y)\\
+    &= \phi_X(t)\cdot\phi_Y(t)
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{2.3.1}
 Vermits $X$ en $Y$ zeker een waarde moeten aannemen hebben we de normalisatie voorwaarde:
@@ -157,10 +256,17 @@ Vermits $X$ en $Y$ zeker een waarde moeten aannemen hebben we de normalisatie vo
 \]
 waarin $S$ het gebied (oppervlak) is waarbinnen $f_{XY}$ bestaat.
 \end{res}
+\begin{proof}
+  \textbf{Ik denk niet dat dit te bewijzen valt, maar gepostuleerd wordt.}
+\end{proof}
 
 \begin{res}{Stelling}{2.3.2}
 Indien $\vec X$ een vector van \textbf{onafhankelijke} toevallige variabelen is, dan zijn de matrices (covariantiematrix $\mathbf V$ en correlatiematrix $\rho$) diagonaal.
 \end{res}
+\begin{proof}
+  In dat geval is elke \(\rho_{ij} = 0\) met \(i\neq j\). \(\rho_{ii} = 1\) en \(\sigma_ii = \sigma_i^2\) is algemeen geldig.
+  Bijgevolg geldt het gestelde.
+\end{proof}
 
 \begin{res}{Stelling}{2.3.3}
 De continue toevallige variabelen zijn \textbf{onafhankelijk} indien hun gezamenlijke verdeling het product is van de marginale verdelingen van $X$ en $Y$:
@@ -169,6 +275,9 @@ f_{XY}(x,y) = f_X(x)\,f_Y(y) \qquad \forall (x,y)\in S.
 \]
 Anders spreken we over afhankelijke variabelen.
 \end{res}
+\begin{proof}
+  Dit volgt uit dat voor onafhankelijke functies geldt dat \(\overline{fg}= \bar f \bar g\) voor het infinitesimaal geval.
+\end{proof}
 
 %===================================================================
 \section{Belangrijke verdelingen}
@@ -180,10 +289,72 @@ De exponenti\"ele verdeling is \textbf{geheugenloos}, d.w.z.\ dat:
 P(X > x_1+x_2 \mid X > x_2) = P(X > x_1).
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+      P(X > x_2)
+      = \int_{x_2}^{+\infty}\frac{1}{x_2}e^{\frac{-x}{x_2}}dx
+      = \left. -xe^{\frac{-x}{x_2}}\right|_{x_2}^{+ \infty}
+      = x_2e^{-1}
+      = \frac{x_2}{e}
+  \end{align*}
+  \begin{align*}
+      P(X > x_1)
+      = \int_{x_1}^{+\infty}\frac{1}{x_1}e^{\frac{-x}{x_1}}dx
+      = \left. -xe^{\frac{-x}{x_1}}\right|_{x_1}^{+ \infty}
+      = x_1e^{-1}
+      = \frac{x_1}{e}
+  \end{align*}
+  \begin{align*}
+      P(X > x_2+x_1)
+      = \int_{x_2+x_1}^{+\infty}\frac{1}{x_2+x_1}e^{\frac{-x}{x_2+x_1}}dx
+      = \left. -xe^{\frac{-x}{x_2+x_1}}\right|_{x_2+x_1}^{+ \infty}
+      = (x_2+x_1)e^{-1}
+      = \frac{x_2 +x_1}{e}
+  \end{align*}
+  \begin{align*}
+    P(X > x_1+x_2 \mid X > x_2)
+    &= \frac{P(X > x_2 \mid X > x_1 +x_2)P(X > x_1 + x_2)}{P(X > x_2)}
+    =  \frac{P(X > x_1 + x_2)}{P(X > x_2)}\\
+    &=  \frac{\frac{x_2 +x_1}{e}}{\frac{x_2}{e}}
+    = \frac{x_2 +x_1}{x_2}
+    = x_1
+  \end{align*}
+  \textbf{Dit is fout!!}
+\end{proof}
 
 \begin{res}{Stelling}{3.2.1}
 De verwachtingswaarde van een Bernoulli toevallige variabele is gelijk aan $\langle X\rangle = p$. De variantie is gelijk aan $V(X) = p(1-p)$.
 \end{res}
+\begin{proof}
+  \[
+  P(x;p) = p^x(1-p)^{1-x}
+  \]
+  %\begin{align*}
+    %\langle x \rangle
+   % = \int_{-\infty}^{+ \infty} xP(x;p)dx
+   % = \int_{-\infty}^{+ \infty} xp^x(1-p)^{1-x}dx
+   % = (1-p)\int_{-\infty}^{+ \infty} x \left(\frac{p}{1-p}\right)^xdx
+  %\end{align*}
+  Doordat er maar 2 mogelijke uitkomsten zijn, gebruiken we de discrete formule voor de verwachtingswaarde.
+  \begin{align*}
+    \langle x \rangle
+    = 0 \cdot P(0,p) + 1 \cdot P(1,0)
+    = 0 \cdot (1-p) + 1 \cdot p
+    = p
+  \end{align*}
+  \begin{align*}
+    \langle x^2 \rangle
+    = 0^2 \cdot P(0,p) + 1^2 \cdot P(1,0)
+    = 0 \cdot (1-p) + 1 \cdot p
+    = p
+  \end{align*}
+  \begin{align*}
+      V(x)
+      = \langle x^2 \rangle -  \langle x \rangle^2
+      =p -p^2
+      = p(1-p)
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{3.2.2}
 De verwachtingswaarde van een binomiaal verdeelde toevallige variabele $X$ geeft het gemiddeld aantal successen weer:
@@ -191,6 +362,25 @@ De verwachtingswaarde van een binomiaal verdeelde toevallige variabele $X$ geeft
 \langle X\rangle = np.
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle X\rangle
+    &= \sum_{x=0}^{+\infty} x P(x;p,n)
+    = \sum_{x=0}^{+\infty} x \frac{n!}{x!(n-x)!}p^x(1-p)^{n-x}
+  \end{align*}
+  \textbf{Tip: \(np\) uit de sommatie halen, \(\nu = n-1\) en \(\rho = x-1\) invoeren.} (merk op: \(\nu - \rho = n-x\)).
+  \begin{align}
+    &= np \sum_{x=0}^{+\infty}  \frac{(n-1)!}{(x-1)!(n-x)!}p^{x-1}(1-p)^{n-x}\\
+    &= np \sum_{x=0}^{+\infty}  \frac{\nu! }{(\rho)!(\nu-\rho)!} p^{\rho}(1-p)^{\nu - \rho}\\
+    &= np \sum_{x=0}^{+\infty}
+    \begin{pmatrix}
+    \nu \\ \rho\\
+    \end{pmatrix}
+    p^{\rho}(1-p)^{\nu - \rho}\\
+    &= np
+  \end{align}
+
+\end{proof}
 
 \begin{res}{Stelling}{3.2.3}
 De variantie (en standaardafwijking) van een binomiaal verdeelde toevallige variabele $X$ wordt gegeven door:
@@ -198,10 +388,59 @@ De variantie (en standaardafwijking) van een binomiaal verdeelde toevallige vari
 V(X) = np(1-p) \qquad \sigma = \sqrt{np(1-p)}.
 \]
 \end{res}
+\begin{proof}
+  \textbf{Tip: \(\langle x(x-1)\rangle\) uitrekenen, nu \(\nu = n-2\) en \(\rho = x-2\) invoeren.} (merk op: \(\nu - \rho = n-x\)).
+ \begin{align*}
+   \langle x^2-x \rangle
+    &= \sum_{x=0}^{+\infty} (x^2-x) \frac{n!}{x!(n-x)!}p^x(1-p)^{n-x}
+    = np\sum_{x=0}^{+\infty} (x-1) \frac{(n-1)!}{(x-1)!(n-x)!}p^{(x-1)}(1-p)^{n-x}\\
+    &=  n(n-1)p^2\sum_{x=0}^{+\infty}  \frac{(n-2)!}{(x-2)!(n-x)!}p^{(x-2)}(1-p)^{n-x}
+    = n(n-1)p^2 \sum_{x=0}^{+\infty}  x\frac{\nu!  }{(\rho)!(\nu-\rho)!} p^{\rho}(1-p)^{\nu - \rho}\\
+    &= n(n-1)p^2 \sum_{x=0}^{+\infty} x
+    \begin{pmatrix}
+    \nu \\ \rho\\
+    \end{pmatrix}
+    p^{\rho}(1-p)^{\nu - \rho}
+    = n(n-1)p^2
+ \end{align*}
+ Nu gebruiken we \(\langle x^2-x \rangle  = \langle x^2 \rangle  - \langle x \rangle \):
+ \begin{align*}
+  &\implies (np)^2-np^2 = \langle x^2 \rangle -  np\\
+  &\implies (np)^2-np^2+np = \langle x^2 \rangle\\
+ \end{align*}
+ \begin{align*}
+  V(x) &=
+  \langle x^2 \rangle  - \langle x \rangle ^2
+  = np + (np)^2 - np^2 - (np)^2
+  = np - np^2
+  = np(1-p)
+ \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{3.3.1}
 De verwachtingswaarde van een Poisson verdeelde toevallige variabele $X$ is $\langle X\rangle = \lambda$.
 \end{res}
+\begin{proof}
+  De poisson verdeling luidt:
+  \[
+  P(x;\lambda) = \frac{e^{-\lambda}\lambda ^x}{x!}
+  \]
+  \begin{align*}
+    \langle X\rangle
+    = \sum_{x=0}^{+\infty} x \frac{e^{-\lambda}\lambda ^x}{x!}
+    = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} \frac{\lambda ^{x-1}}{(x-1)!}
+   \end{align*}
+   De \(x=0\)-term valt weg:
+    \begin{align*}
+      = e^{-\lambda} \lambda \sum_{x=1}^{+\infty} \frac{\lambda ^{x-1}}{(x-1)!}
+      = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} \frac{\lambda ^{x}}{(x)!}
+      = e^{-\lambda} \lambda e^{\lambda}
+      = \lambda
+    \end{align*}
+    \[
+    \langle X\rangle = \lambda
+    \]
+\end{proof}
 
 \begin{res}{Stelling}{3.3.2}
 De variantie en standaardafwijking van een Poisson verdeelde toevallige variabele met parameter $\lambda$ worden gegeven door:
@@ -209,14 +448,68 @@ De variantie en standaardafwijking van een Poisson verdeelde toevallige variabel
 V(X) = \lambda \qquad \sigma_X = \sqrt\lambda.
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle X^2 \rangle
+     = \sum_{x=0}^{+\infty} x^2 \frac{e^{-\lambda}\lambda ^x}{x!}
+     = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} x \frac{\lambda ^{x-1}}{(x-1)!}
+  \end{align*}
+  Opnieuw valt de \(x=0\)-term weg:
+  \begin{align*}
+    &= e^{-\lambda} \lambda \sum_{x=1}^{+\infty} x\frac{\lambda ^{x-1}}{(x-1)!}
+    = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} (x+1)\frac{\lambda ^{x}}{x!}
+  \end{align*}
+  Nu gebruiken we het feit dat: \(\frac{(x+1)\lambda^x}{x!} =\frac{d\left(\frac{\lambda^{x+1}}{x!}\right)}{d\lambda} \).
+  \begin{align*}
+    &= e^{-\lambda} \lambda \sum_{x=0}^{+\infty}\frac{d\left(\frac{\lambda^{x+1}}{x!}\right)}{d\lambda}
+    = e^{-\lambda} \lambda \frac{d\left(\sum_{x=0}^{+\infty} \frac{\lambda^{x+1}}{x!}\right)}{d\lambda}
+    = e^{-\lambda} \lambda \frac{d\left(\lambda \sum_{x=0}^{+\infty} \frac{\lambda^{x}}{x!}\right)}{d\lambda}\\
+    &= e^{-\lambda} \lambda \frac{d(\lambda e^\lambda)}{d\lambda}
+    = e^{-\lambda} \lambda (1 + \lambda)e^\lambda
+    = \lambda + \lambda^2
+  \end{align*}
+  Nu is \(V(X) =  \langle X^2 \rangle -  \langle X \rangle^2\) en \( \langle X \rangle = \lambda\).
+  \begin{align*}
+    \langle X^2 \rangle -  \langle X \rangle^2
+    = \lambda + \lambda^2 - \lambda^2
+    = \lambda
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{3.3.3}
 Als er twee verschillende types evenementen $a$ en $b$ gebeuren, elk volgens een Poisson statistiek met respectieve gemiddelden $\lambda_a$ en $\lambda_b$, en indien we geen onderscheid kunnen maken tussen de twee, dan is de waarschijnlijkheid voor $X$ evenementen ook Poisson verdeeld met een gemiddelde waarde gelijk aan de som van de twee individuele gemiddelden: $\lambda = \lambda_a+\lambda_b$.
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle X_a+X_b\rangle
+    = \langle X_a \rangle + \langle X_b \rangle
+    = \lambda_a + \lambda_b
+  \end{align*}
+  Nu hoeven we enkel nog aan te tonen dat \(P(X) = P(X_a + X_b) = P(X_a) + P(X_b)\). De totale waarchijnlijkheid wordt gegeven door de mellin convolutie.
+  \begin{align*}
+    P(X)
+    &= \sum_{X_a}^{X} P(X_a; \lambda_a) P(X-X_a; \lambda_b)\\
+    &= \sum_{X_a}^{X} \frac{e^{-\lambda_a}\lambda_a ^{X_a}}{X_a!}\frac{e^{-\lambda_b}\lambda_b ^{X-X_a}}{(X-X_a)!}\\
+    &= e^{-\lambda_a}e^{-\lambda_b} \sum_{X_a}^{X} \frac{\lambda_a ^{X_a}}{X_a!}\frac{\lambda_b ^{X-X_a}}{(X-X_a)!}\\
+    &= e^{-\lambda_a}e^{-\lambda_b}  \sum_{X_a}^{X}\lambda_b ^{X} \frac{\left(\frac{\lambda_a}{\lambda_b}\right) ^{X_a}}{X_a! (X-X_a)!}\\
+    &= e^{-\lambda}  \frac{1}{X!}\sum_{X_a}^{X} X! \lambda_b ^{X}\frac{\left(\frac{\lambda_a}{\lambda_b}\right) ^{X_a}}{X_a! (X-X_a)!}\\
+    &= e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \lambda_b ^{X} \frac{X!}{(\lambda_a + \lambda_b)^X} \frac{\left(\frac{\lambda_a}{\lambda_b}\right) ^{X_a}}{X_a! (X-X_a)!}\\
+  \end{align*}
+  \textbf{Tip: Definieer \(p_a = \frac{\lambda_a}{\lambda}\) en \(p_b = \frac{\lambda_b}{\lambda} = 1-p_a\)}.
+  \begin{align*}
+   &=  e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \lambda_b ^{X} \frac{X!}{(\lambda_a + \lambda_b)^X}\frac{p_a^{X_a}}{X_a! (X-X_a)!}\\
+  &= e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \frac{X!}{X_a! (X-X_a)!} p_a^{X_a}\left(\frac{ \lambda_b}{\lambda_a + \lambda_b}\right)^X\\
+  &= e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \frac{X!}{X_a! (X-X_a)!} p_a^{X_a}\left(\frac{ \lambda_b}{\lambda_a + \lambda_b}\right)^{X_a}\left(\frac{ \lambda_b}{\lambda_a + \lambda_b}\right)^{X-X_a}\\
+  \end{align*}
+  \textbf{Ik geef op!}
+\end{proof}
 
 \begin{res}{Stelling}{3.3.4}
 Voor een bepaald aantal evenementen $x$ is de verdeling van het aantal evenementen van type $a$ gegeven door een binomiale distributie $P_{\mathrm{bin}}(x_a;x,p_a)$.
 \end{res}
+\begin{proof}
+  Vervolg op vorige.
+\end{proof}
 
 \begin{res}{Stelling}{3.4.1}
 Indien een toevallige variabele $X$ lognormaal verdeeld is met parameters $\mu$ en $\sigma$, dan is de getransformeerde toevallige variabele $Y=\ln(X)$ normaal verdeeld met verwachtingswaarde $\mu$ en standaardafwijking $\sigma$.
