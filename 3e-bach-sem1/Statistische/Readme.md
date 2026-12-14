@@ -10,84 +10,62 @@ v) Hoofdstuk 13: paragrafen 13.1, 13.2, 13.3
 vi) Appendix A en Appendix B
 
 ## Verzameling van de afleidingen:
-
-- H2:
-
-  - 2.3:
-    - Afleiding, equivalente definitie entropie Eq. (2.11)
-    - Eigenschappenn van Entropie
-  - 2.4:
-    - Schottky defecten in functie van temperatuur
-  - 2.5:
-    - Veralgemeend equipartitie theorema Eq. (2.41)
-    - Viriaal theorema Eq. (2.49)
-  - 2.6:
-    - Theorema van Liouville Eq. (2.60) - Eq. (2.60)
-    - Gevolgen van Liouville theorema
-  - 2.7:
-    - Systeem in warmtebad theorie Pg. (30-33)
-    - Veralgemening entropie
-- H7:
-
-  - 7.2.1:
-    - Gesloten uitdrukking voor gemiddelde waarde $\bar{h}$ Eq. (7.3)
-  - 7.2.3:
-    - De drukvergelijking Eq. (7.18)
-- H8:
-
-  - 8.3:
-    - Partitiefunctie van een ideaal kwantumgas Eq. (8.13) ? (klein)
-  - 8.4:
-    - Bewijs positief definitiet van dichtheidsmatrix Eq. (8.25)
-    - Equivalent Liouville (tijdsevolutie vd faseruimtedichtheid) Eq. (8.26-8.27)
-- H9:
-
-  - 9.2:
-    - Afleiding partititiefunctie fotonengas
-- 9.3:
-
-  - Afleiding Stralingswet van Planck
-  - Wet van Stefan-Boltzmann
-  - Vrije energie en druk van fotonengas
-- H10:
-
-  - 10.1:
-    - Afleiding van de Gibbs of Groot-Canonische distributiefunctie
-  - 10.2:
-    - Afleiding van de Fermi-Dirac distributiefunctie
-    - Afleiding van de Bose-Einstein distributiefunctie
-    - Klassieke limiet van de Fermi-Dirac en Bose-Einstein distributiefuncties (Maxwell-Boltzmann distributiefunctie)
-    - Fluctuaties in bezettingsgetallen in een ideaal kwantumgas
-  - 10.3:
-    - Afleiding: Veralgemening $dE = TdS - PdV$
-    - Grootpotentiaal $\Phi$ herschreven
-  - 10.4:
-    - Toestandsvergelijking ideaal kwantumgas (niet-relativistisch limiet)
-- H11:
-
-  - 11.1:
-    - Afleiding Fermi energie $\epsilon_F > 0$
-  - 11.2:
-    - Afleiding Toestandsvergelijking ideaal Fermi gas
-  - 11.3:
-    - Contributie elektronen aan de warmtecapaciteit van een metaal
-  - 11.4:
-    - $\mu_+ (N_+,T,V) = \mu_- (N_-,T,V)$ bij thermisch evenwicht.
-    - Kleine magnetisatie $P$ (Pauli paramagnetisme)
-  - 11.5:
-    - Toestandsvergelijking $M(R)$ van witte dwergen (Sterrenkunde AHH afleiding)
-- H12:
-
-  - 12.1:
-    - .
-  - 12.2:
-    - .
-  - 12.3:
-    - .
-  - 12.4:
-    - .
-  - 12.5:
-    - .
+- **H2**
+  - **2.3:** Afleiding, equivalente definitie entropie Eq. (2.11); Eigenschappenn van Entropie
+  - **2.4:** Schottky defecten in functie van temperatuur
+  - **2.5:** Veralgemeend equipartitie theorema Eq. (2.41); Viriaal theorema Eq. (2.49)
+  - **2.6:** Theorema van Liouville Eq. (2.60) - Eq. (2.60); Gevolgen van Liouville theorema
+  - **2.7:** Systeem in warmtebad theorie Pg. (30-33); Veralgemening entropie
+- **H3**
+  - **3.1:** Curie's Wet Eq. (3.11)
+  - **3.2:** Warmtecapaciteit van een paramagneet $C_H$ en entropie
+  - **3.3:** Voorwaarden negatieve temperaturen
+- **H4**
+  - **4.1:** Eerste wet voor infinitesimale veranderingen
+  - **4.2:** Clausius ongelijkheid
+  - **4.3:** Helmholtz vrije energie $F$ en evenwichtsvoorwaarde
+  - **4.4:** Gibbs vrije energie $G$ en evenwichtsvoorwaarde ($T,P,N$); Vrije enthalpie $H$ en evenwichtsvoorwaarde ($S,P,N$)-systeem
+  - **4.5:** 3e wet van de thermodynamica?
+- **H5**
+  - **5.2:** Model einstein
+  - **5.3:** Model Debye
+- **H6**
+  - **6.1:** Partitiefunctie van een ideaal klassiek gas.
+  - **6.2:** Partitiefunctie uitgewerkt voor een ideaal klassiek gas; Helmholtz vrije energie van een ideaal klassiek gas.
+  - **6.3:** Geldigheidscriterium voor klassiek regime.
+  - **6.4:** Toestandsvergelijking van een ideaal klassiek gas.
+  - **6.5:** Entropie van een ideaal klassiek gas.
+  - **6.6:** Maxwell snelheidsverdeling van een ideaal klassiek gas??
+  - **6.7:** Partitiefunctie reel gas met interacties; $F$ en $P$ van een reel gas met interacties; **Harde put potentiaal!!**
+- **H7**
+  - **7.2.1:** Gesloten uitdrukking voor gemiddelde waarde $\bar{h}$ Eq. (7.3)
+  - **7.2.3:** De drukvergelijking Eq. (7.18)
+- **H8**
+  - **8.3:** Partitiefunctie van een ideaal kwantumgas Eq. (8.13) ? (klein)
+  - **8.4:** Bewijs positief definitiet van dichtheidsmatrix Eq. (8.25); Equivalent Liouville (tijdsevolutie vd faseruimtedichtheid) Eq. (8.26-8.27)
+- **H9**
+  - **9.2:** Afleiding partititiefunctie fotonengas
+  - **9.3:** Afleiding Stralingswet van Planck; Wet van Stefan-Boltzmann; Vrije energie en druk van fotonengas
+- **H10**
+  - **10.1:** Afleiding van de Gibbs of Groot-Canonische distributiefunctie
+  - **10.2:** Afleiding van de Fermi-Dirac distributiefunctie; Afleiding van de Bose-Einstein distributiefunctie; Klassieke limiet van de Fermi-Dirac en Bose-Einstein distributiefuncties (Maxwell-Boltzmann distributiefunctie); Fluctuaties in bezettingsgetallen in een ideaal kwantumgas
+  - **10.3:** Afleiding: Veralgemening $dE = TdS - PdV$; Grootpotentiaal $\Phi$ herschreven
+  - **10.4:** Toestandsvergelijking ideaal kwantumgas (niet-relativistisch limiet)
+- **H11**
+  - **11.1:** Afleiding Fermi energie $\epsilon_F > 0$
+  - **11.2:** Afleiding Toestandsvergelijking ideaal Fermi gas
+  - **11.3:** Contributie elektronen aan de warmtecapaciteit van een metaal
+  - **11.4:** $\mu_+ (N_+,T,V) = \mu_- (N_-,T,V)$ bij thermisch evenwicht; Kleine magnetisatie $P$ (Pauli paramagnetisme)
+  - **11.5:** Toestandsvergelijking $M(R)$ van witte dwergen (Sterrenkunde AHH afleiding)
+- **H12**
+  - **12.1:** Bose-Einstein energieverdeling
+  - **12.2:** Toestandsvergelijking ideaal Bose gas
+  - **12.3:** Soortelijke warmte van een ideaal Bose gas; Entropie van een ideaal Bose gas
+  - **12.4:** Bose-Einstein condensaat?
+  - **12.5:** Supervloeibaarheid?
+- **H13**
+  - **13.1:** Clausius-Clapeyron vergelijking
+  - **13.3:** Partitiefunctie van 1D Ising systeem + eigenwaarden transfermatrix; limiet verdwijnend extern magnetisch veld $B \to 0$; Spin-spin correlatiefunctie $G(r)$ uitgewerkt; Partitiefunctie van 1D Ising systeem herleid + de limietgevallen; Correlatielengte $\xi$ uit $G(r)$ afgeleid voor grote $N$ + limiet geval $N \to \infty$.
 
 # Statistische Fysica: theorievragen en bewijzen 2012–2025
 
@@ -201,9 +179,8 @@ Gevraagd in 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2013, 2012.
 
 > $f(p) = \frac{4 \pi p^2 V}{h^3}$ mag je niet altijd gebruiken, directionele informatie is belangrijk! In sommige gevallen moeten we dan $f(\bar{p})d\bar{p} = \frac{V}{h^3}dp_xdp_ydp_z$ met $p_z$ voldoende groot om de barrierepotentiaal $U_0$ te overwinnen, of $f(\bar{p})dp_xdp_ydp_z = \frac{\tilde{V}}{h^3}dp_xdp_ydp_z  = \frac{\tilde{V}}{h^3}p^2 dp \dots?$ gebruiken.
 
-
-
 > Benadering: $U_0 - \mu \gg kT \implies \frac{1}{e^{\frac{U_0 - \mu}{kT} \pm 1}} \approx e^{-\frac{U_0 - \mu}{kT}}$
+
 ---
 
 Lecture notes, computational simulations, problem sets, literature articles, and exam preparation for **Statistische Fysica** (3rd Bachelor Physics & Astronomy).
