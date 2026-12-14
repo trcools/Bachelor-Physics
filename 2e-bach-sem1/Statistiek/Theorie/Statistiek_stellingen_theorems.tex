@@ -289,10 +289,72 @@ De exponenti\"ele verdeling is \textbf{geheugenloos}, d.w.z.\ dat:
 P(X > x_1+x_2 \mid X > x_2) = P(X > x_1).
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+      P(X > x_2)
+      = \int_{x_2}^{+\infty}\frac{1}{x_2}e^{\frac{-x}{x_2}}dx
+      = \left. -xe^{\frac{-x}{x_2}}\right|_{x_2}^{+ \infty}
+      = x_2e^{-1}
+      = \frac{x_2}{e}
+  \end{align*}
+  \begin{align*}
+      P(X > x_1)
+      = \int_{x_1}^{+\infty}\frac{1}{x_1}e^{\frac{-x}{x_1}}dx
+      = \left. -xe^{\frac{-x}{x_1}}\right|_{x_1}^{+ \infty}
+      = x_1e^{-1}
+      = \frac{x_1}{e}
+  \end{align*}
+  \begin{align*}
+      P(X > x_2+x_1)
+      = \int_{x_2+x_1}^{+\infty}\frac{1}{x_2+x_1}e^{\frac{-x}{x_2+x_1}}dx
+      = \left. -xe^{\frac{-x}{x_2+x_1}}\right|_{x_2+x_1}^{+ \infty}
+      = (x_2+x_1)e^{-1}
+      = \frac{x_2 +x_1}{e}
+  \end{align*}
+  \begin{align*}
+    P(X > x_1+x_2 \mid X > x_2)
+    &= \frac{P(X > x_2 \mid X > x_1 +x_2)P(X > x_1 + x_2)}{P(X > x_2)}
+    =  \frac{P(X > x_1 + x_2)}{P(X > x_2)}\\
+    &=  \frac{\frac{x_2 +x_1}{e}}{\frac{x_2}{e}}
+    = \frac{x_2 +x_1}{x_2}
+    = x_1
+  \end{align*}
+  \textbf{Dit is fout!!}
+\end{proof}
 
 \begin{res}{Stelling}{3.2.1}
 De verwachtingswaarde van een Bernoulli toevallige variabele is gelijk aan $\langle X\rangle = p$. De variantie is gelijk aan $V(X) = p(1-p)$.
 \end{res}
+\begin{proof}
+  \[
+  P(x;p) = p^x(1-p)^{1-x}
+  \]
+  %\begin{align*}
+    %\langle x \rangle
+   % = \int_{-\infty}^{+ \infty} xP(x;p)dx
+   % = \int_{-\infty}^{+ \infty} xp^x(1-p)^{1-x}dx
+   % = (1-p)\int_{-\infty}^{+ \infty} x \left(\frac{p}{1-p}\right)^xdx
+  %\end{align*}
+  Doordat er maar 2 mogelijke uitkomsten zijn, gebruiken we de discrete formule voor de verwachtingswaarde.
+  \begin{align*}
+    \langle x \rangle
+    = 0 \cdot P(0,p) + 1 \cdot P(1,0)
+    = 0 \cdot (1-p) + 1 \cdot p
+    = p
+  \end{align*}
+  \begin{align*}
+    \langle x^2 \rangle
+    = 0^2 \cdot P(0,p) + 1^2 \cdot P(1,0)
+    = 0 \cdot (1-p) + 1 \cdot p
+    = p
+  \end{align*}
+  \begin{align*}
+      V(x)
+      = \langle x^2 \rangle -  \langle x \rangle^2
+      =p -p^2
+      = p(1-p)
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{3.2.2}
 De verwachtingswaarde van een binomiaal verdeelde toevallige variabele $X$ geeft het gemiddeld aantal successen weer:
@@ -300,6 +362,25 @@ De verwachtingswaarde van een binomiaal verdeelde toevallige variabele $X$ geeft
 \langle X\rangle = np.
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle X\rangle
+    &= \sum_{x=0}^{+\infty} x P(x;p,n)
+    = \sum_{x=0}^{+\infty} x \frac{n!}{x!(n-x)!}p^x(1-p)^{n-x}
+  \end{align*}
+  \textbf{Tip: \(np\) uit de sommatie halen, \(\nu = n-1\) en \(\rho = x-1\) invoeren.} (merk op: \(\nu - \rho = n-x\)).
+  \begin{align}
+    &= np \sum_{x=0}^{+\infty}  \frac{(n-1)!}{(x-1)!(n-x)!}p^{x-1}(1-p)^{n-x}\\
+    &= np \sum_{x=0}^{+\infty}  \frac{\nu! }{(\rho)!(\nu-\rho)!} p^{\rho}(1-p)^{\nu - \rho}\\
+    &= np \sum_{x=0}^{+\infty}
+    \begin{pmatrix}
+    \nu \\ \rho\\
+    \end{pmatrix}
+    p^{\rho}(1-p)^{\nu - \rho}\\
+    &= np
+  \end{align}
+
+\end{proof}
 
 \begin{res}{Stelling}{3.2.3}
 De variantie (en standaardafwijking) van een binomiaal verdeelde toevallige variabele $X$ wordt gegeven door:
@@ -307,10 +388,59 @@ De variantie (en standaardafwijking) van een binomiaal verdeelde toevallige vari
 V(X) = np(1-p) \qquad \sigma = \sqrt{np(1-p)}.
 \]
 \end{res}
+\begin{proof}
+  \textbf{Tip: \(\langle x(x-1)\rangle\) uitrekenen, nu \(\nu = n-2\) en \(\rho = x-2\) invoeren.} (merk op: \(\nu - \rho = n-x\)).
+ \begin{align*}
+   \langle x^2-x \rangle
+    &= \sum_{x=0}^{+\infty} (x^2-x) \frac{n!}{x!(n-x)!}p^x(1-p)^{n-x}
+    = np\sum_{x=0}^{+\infty} (x-1) \frac{(n-1)!}{(x-1)!(n-x)!}p^{(x-1)}(1-p)^{n-x}\\
+    &=  n(n-1)p^2\sum_{x=0}^{+\infty}  \frac{(n-2)!}{(x-2)!(n-x)!}p^{(x-2)}(1-p)^{n-x}
+    = n(n-1)p^2 \sum_{x=0}^{+\infty}  x\frac{\nu!  }{(\rho)!(\nu-\rho)!} p^{\rho}(1-p)^{\nu - \rho}\\
+    &= n(n-1)p^2 \sum_{x=0}^{+\infty} x
+    \begin{pmatrix}
+    \nu \\ \rho\\
+    \end{pmatrix}
+    p^{\rho}(1-p)^{\nu - \rho}
+    = n(n-1)p^2
+ \end{align*}
+ Nu gebruiken we \(\langle x^2-x \rangle  = \langle x^2 \rangle  - \langle x \rangle \):
+ \begin{align*}
+  &\implies (np)^2-np^2 = \langle x^2 \rangle -  np\\
+  &\implies (np)^2-np^2+np = \langle x^2 \rangle\\
+ \end{align*}
+ \begin{align*}
+  V(x) &=
+  \langle x^2 \rangle  - \langle x \rangle ^2
+  = np + (np)^2 - np^2 - (np)^2
+  = np - np^2
+  = np(1-p)
+ \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{3.3.1}
 De verwachtingswaarde van een Poisson verdeelde toevallige variabele $X$ is $\langle X\rangle = \lambda$.
 \end{res}
+\begin{proof}
+  De poisson verdeling luidt:
+  \[
+  P(x;\lambda) = \frac{e^{-\lambda}\lambda ^x}{x!}
+  \]
+  \begin{align*}
+    \langle X\rangle
+    = \sum_{x=0}^{+\infty} x \frac{e^{-\lambda}\lambda ^x}{x!}
+    = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} \frac{\lambda ^{x-1}}{(x-1)!}
+   \end{align*}
+   De \(x=0\)-term valt weg:
+    \begin{align*}
+      = e^{-\lambda} \lambda \sum_{x=1}^{+\infty} \frac{\lambda ^{x-1}}{(x-1)!}
+      = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} \frac{\lambda ^{x}}{(x)!}
+      = e^{-\lambda} \lambda e^{\lambda}
+      = \lambda
+    \end{align*}
+    \[
+    \langle X\rangle = \lambda
+    \]
+\end{proof}
 
 \begin{res}{Stelling}{3.3.2}
 De variantie en standaardafwijking van een Poisson verdeelde toevallige variabele met parameter $\lambda$ worden gegeven door:
@@ -318,14 +448,68 @@ De variantie en standaardafwijking van een Poisson verdeelde toevallige variabel
 V(X) = \lambda \qquad \sigma_X = \sqrt\lambda.
 \]
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle X^2 \rangle
+     = \sum_{x=0}^{+\infty} x^2 \frac{e^{-\lambda}\lambda ^x}{x!}
+     = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} x \frac{\lambda ^{x-1}}{(x-1)!}
+  \end{align*}
+  Opnieuw valt de \(x=0\)-term weg:
+  \begin{align*}
+    &= e^{-\lambda} \lambda \sum_{x=1}^{+\infty} x\frac{\lambda ^{x-1}}{(x-1)!}
+    = e^{-\lambda} \lambda \sum_{x=0}^{+\infty} (x+1)\frac{\lambda ^{x}}{x!}
+  \end{align*}
+  Nu gebruiken we het feit dat: \(\frac{(x+1)\lambda^x}{x!} =\frac{d\left(\frac{\lambda^{x+1}}{x!}\right)}{d\lambda} \).
+  \begin{align*}
+    &= e^{-\lambda} \lambda \sum_{x=0}^{+\infty}\frac{d\left(\frac{\lambda^{x+1}}{x!}\right)}{d\lambda}
+    = e^{-\lambda} \lambda \frac{d\left(\sum_{x=0}^{+\infty} \frac{\lambda^{x+1}}{x!}\right)}{d\lambda}
+    = e^{-\lambda} \lambda \frac{d\left(\lambda \sum_{x=0}^{+\infty} \frac{\lambda^{x}}{x!}\right)}{d\lambda}\\
+    &= e^{-\lambda} \lambda \frac{d(\lambda e^\lambda)}{d\lambda}
+    = e^{-\lambda} \lambda (1 + \lambda)e^\lambda
+    = \lambda + \lambda^2
+  \end{align*}
+  Nu is \(V(X) =  \langle X^2 \rangle -  \langle X \rangle^2\) en \( \langle X \rangle = \lambda\).
+  \begin{align*}
+    \langle X^2 \rangle -  \langle X \rangle^2
+    = \lambda + \lambda^2 - \lambda^2
+    = \lambda
+  \end{align*}
+\end{proof}
 
 \begin{res}{Stelling}{3.3.3}
 Als er twee verschillende types evenementen $a$ en $b$ gebeuren, elk volgens een Poisson statistiek met respectieve gemiddelden $\lambda_a$ en $\lambda_b$, en indien we geen onderscheid kunnen maken tussen de twee, dan is de waarschijnlijkheid voor $X$ evenementen ook Poisson verdeeld met een gemiddelde waarde gelijk aan de som van de twee individuele gemiddelden: $\lambda = \lambda_a+\lambda_b$.
 \end{res}
+\begin{proof}
+  \begin{align*}
+    \langle X_a+X_b\rangle
+    = \langle X_a \rangle + \langle X_b \rangle
+    = \lambda_a + \lambda_b
+  \end{align*}
+  Nu hoeven we enkel nog aan te tonen dat \(P(X) = P(X_a + X_b) = P(X_a) + P(X_b)\). De totale waarchijnlijkheid wordt gegeven door de mellin convolutie.
+  \begin{align*}
+    P(X)
+    &= \sum_{X_a}^{X} P(X_a; \lambda_a) P(X-X_a; \lambda_b)\\
+    &= \sum_{X_a}^{X} \frac{e^{-\lambda_a}\lambda_a ^{X_a}}{X_a!}\frac{e^{-\lambda_b}\lambda_b ^{X-X_a}}{(X-X_a)!}\\
+    &= e^{-\lambda_a}e^{-\lambda_b} \sum_{X_a}^{X} \frac{\lambda_a ^{X_a}}{X_a!}\frac{\lambda_b ^{X-X_a}}{(X-X_a)!}\\
+    &= e^{-\lambda_a}e^{-\lambda_b}  \sum_{X_a}^{X}\lambda_b ^{X} \frac{\left(\frac{\lambda_a}{\lambda_b}\right) ^{X_a}}{X_a! (X-X_a)!}\\
+    &= e^{-\lambda}  \frac{1}{X!}\sum_{X_a}^{X} X! \lambda_b ^{X}\frac{\left(\frac{\lambda_a}{\lambda_b}\right) ^{X_a}}{X_a! (X-X_a)!}\\
+    &= e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \lambda_b ^{X} \frac{X!}{(\lambda_a + \lambda_b)^X} \frac{\left(\frac{\lambda_a}{\lambda_b}\right) ^{X_a}}{X_a! (X-X_a)!}\\
+  \end{align*}
+  \textbf{Tip: Definieer \(p_a = \frac{\lambda_a}{\lambda}\) en \(p_b = \frac{\lambda_b}{\lambda} = 1-p_a\)}.
+  \begin{align*}
+   &=  e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \lambda_b ^{X} \frac{X!}{(\lambda_a + \lambda_b)^X}\frac{p_a^{X_a}}{X_a! (X-X_a)!}\\
+  &= e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \frac{X!}{X_a! (X-X_a)!} p_a^{X_a}\left(\frac{ \lambda_b}{\lambda_a + \lambda_b}\right)^X\\
+  &= e^{-\lambda}  \frac{\left(\lambda_a + \lambda_b\right)^X}{X!}\sum_{X_a}^{X} \frac{X!}{X_a! (X-X_a)!} p_a^{X_a}\left(\frac{ \lambda_b}{\lambda_a + \lambda_b}\right)^{X_a}\left(\frac{ \lambda_b}{\lambda_a + \lambda_b}\right)^{X-X_a}\\
+  \end{align*}
+  \textbf{Ik geef op!}
+\end{proof}
 
 \begin{res}{Stelling}{3.3.4}
 Voor een bepaald aantal evenementen $x$ is de verdeling van het aantal evenementen van type $a$ gegeven door een binomiale distributie $P_{\mathrm{bin}}(x_a;x,p_a)$.
 \end{res}
+\begin{proof}
+  Vervolg op vorige.
+\end{proof}
 
 \begin{res}{Stelling}{3.4.1}
 Indien een toevallige variabele $X$ lognormaal verdeeld is met parameters $\mu$ en $\sigma$, dan is de getransformeerde toevallige variabele $Y=\ln(X)$ normaal verdeeld met verwachtingswaarde $\mu$ en standaardafwijking $\sigma$.

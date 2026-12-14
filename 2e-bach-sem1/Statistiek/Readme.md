@@ -19,8 +19,14 @@ Het lange bewijs van stelling 5.2.2 heb ik nog even achterwege gelaten (kom hier
 
 Oefeningen: H6 Oefening 4 kleinste kwadraten nog eens opnieuw maken.
 
-Op de slides van H7 is er op het eeinde nog een deel Monte Carlo die niet in de cursus staat volgens mij.
+Op de slides van H7 is er op het einde nog een deel Monte Carlo die niet in de cursus staat volgens mij.
 
+## Bewijzen nog te doen:
+
+- Stelling 3.2.2 pg. 50
+- Stelling 3.2.3 pg. 52
+- Stelling 3.3.3 pg. 57
+- Stelling 3.3.4 pg. 57
 
 2e-bach-sem1/Statistiek/
 ├── Cursus/
