@@ -13,7 +13,7 @@ env/
 
 # Jupyter
 .ipynb_checkpoints/
-.eps
+*.eps
 
 # VSCode
 .vscode/
