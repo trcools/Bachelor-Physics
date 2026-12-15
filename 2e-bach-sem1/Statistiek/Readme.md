@@ -27,6 +27,8 @@ Op de slides van H7 is er op het einde nog een deel Monte Carlo die niet in de c
 - Stelling 3.2.3 pg. 52
 - Stelling 3.3.3 pg. 57
 - Stelling 3.3.4 pg. 57
+- Bewijs Gauss als limiet van Poison en binomiaal pg.65
+-
 
 2e-bach-sem1/Statistiek/
 ├── Cursus/
