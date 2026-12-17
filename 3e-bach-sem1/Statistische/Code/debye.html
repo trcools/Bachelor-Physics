@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>\color{orange}{\text{Chapter 5 of "Statistical Physics"}}</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="debye_files/libs/clipboard/clipboard.min.js"></script>
+<script src="debye_files/libs/quarto-html/quarto.js"></script>
+<script src="debye_files/libs/quarto-html/popper.min.js"></script>
+<script src="debye_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="debye_files/libs/quarto-html/anchor.min.js"></script>
+<link href="debye_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="debye_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="debye_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="debye_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="debye_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="math inline">\(\color{orange}{\text{Chapter 5 of "Statistical Physics"}}\)</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+
+
+
+  </div>
+
+
+
+</header>
+
+
+<section id="colororangetextiteinstein-and-debye-theory-for-the-energy-specific-heat-and-entropy-of-the-vibrations-in-solids-quantized-by-means-of-the-concept-of-phonons" class="level1">
+<h1><span class="math inline">\(\color{orange}{\textit{Einstein and Debye theory for the energy, specific heat and entropy of the vibrations in solids (quantized by means of the concept of phonons)}}\)</span></h1>
+<p>Information about phonons on Wiki: https://en.wikipedia.org/wiki/Phonon</p>
+<p>Specific heat <span class="math inline">\(C_V\)</span> in units <span class="math inline">\(3 N k\)</span></p>
+<p>Entropy <span class="math inline">\(S\)</span> in units <span class="math inline">\(3 N k\)</span></p>
+<p>Entropy is computed in Problem 3.3 during the problem sessions</p>
+<p>Jan Ryckebusch (Version with Numpy: October 2022)</p>
+<div id="cell-2" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt <span class="co"># matplotlib: nice &amp; quick figures</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># colors and linestyles for the figures</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>colors<span class="op">=</span>[<span class="st">'mediumslateblue'</span>, <span class="st">'orange'</span>, <span class="st">'green'</span>, <span class="st">'red'</span>, <span class="st">'purple'</span>, <span class="st">'brown'</span>, <span class="st">'pink'</span>, <span class="st">'gray'</span>, <span class="st">'olive'</span>, <span class="st">'cyan'</span>,<span class="st">'khaki'</span>,<span class="st">'fuchsia'</span>,<span class="st">'gold'</span>,<span class="st">'tomato'</span>,<span class="st">'darkolivegreen'</span>,<span class="st">'indigo'</span>,<span class="st">'mediumvioletred'</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>linestyles <span class="op">=</span> [<span class="st">'-'</span>, <span class="st">'--'</span>, <span class="st">'-.'</span>, <span class="st">':'</span>,<span class="st">'-'</span>, <span class="st">'--'</span>, <span class="st">'-.'</span>, <span class="st">':'</span>,<span class="st">'-'</span>, <span class="st">'--'</span>, <span class="st">'-.'</span>, <span class="st">':'</span>,<span class="st">'-'</span>, <span class="st">'--'</span>, <span class="st">'-.'</span>, <span class="st">':'</span>,<span class="st">'-'</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># tweak the parameters of the plots: makes things look nicer ...</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> {<span class="st">'legend.fontsize'</span> : <span class="dv">20</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>          <span class="st">'axes.linewidth'</span>  : <span class="fl">2.5</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>          <span class="st">'axes.labelsize'</span>  : <span class="dv">20</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>          <span class="st">'lines.linewidth'</span> : <span class="dv">2</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>          <span class="st">'xtick.major.width'</span> : <span class="dv">3</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>          <span class="st">'xtick.major.size'</span>  : <span class="dv">12</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>          <span class="st">'ytick.major.width'</span> : <span class="dv">3</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>          <span class="st">'ytick.major.size'</span>  : <span class="dv">12</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>          <span class="st">'xtick.major.pad'</span>  : <span class="dv">10</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>          <span class="st">'xtick.minor.width'</span> : <span class="dv">2</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>          <span class="st">'xtick.minor.size'</span>  : <span class="dv">6</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>          <span class="st">'ytick.minor.width'</span> : <span class="dv">2</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>          <span class="st">'ytick.minor.size'</span>  : <span class="dv">6</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>          <span class="st">'xtick.labelsize'</span>    : <span class="dv">18</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>          <span class="st">'ytick.labelsize'</span>    : <span class="dv">18</span> }</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">#plt.rcParams['text.latex.preamble']=[r"\usepackage{amsmath} \usepackage{amssymb} \usepackage{amsfonts} \boldmath"]</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update(params)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.rc(<span class="st">"font"</span>,family<span class="op">=</span><span class="st">"serif"</span>,weight<span class="op">=</span><span class="st">'bold'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="harmonische-oscillator-vrijheidsgraad-in-een-warmtebad" class="level1">
+<h1>Harmonische-oscillator vrijheidsgraad in een warmtebad</h1>
+<p>Gemiddelde energie: <span class="math inline">\(\overline{\epsilon} = \frac {1} {2} \hbar \omega _E + \frac {\hbar \omega_E} {\exp
+\left( \beta \hbar \omega _E \right) -1}\)</span> (nulpuntsenergie + <span class="math inline">\(T\)</span>-afhankelijke contributie)</p>
+<p>Dimensieloze grootheid: <span class="math inline">\(x_E = \beta \hbar \omega_E\)</span></p>
+<p>Partitiefunctie van een eendimensionale HO in warmtebad: <span class="math inline">\(Z_1(T,V) = \frac{1}{2 \sinh \left( \frac{x_E}{2} \right)}\)</span></p>
+<p>Gemiddelde bezetting <span class="math inline">\(p_n\)</span> van het energie-niveau <span class="math inline">\(\epsilon _n = \hbar \omega \left( n + \frac {1} {2}\right)\)</span>:</p>
+<p>$p_n = (- n x _E ) ( 1 - (- x_E ) ) $</p>
+<div id="cell-4" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># figuur van gemiddelde energie van oscillator als functie van dimensieloze grootheden</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>xEmin<span class="op">=</span>np.linspace(<span class="fl">0.001</span>,<span class="op">+</span><span class="fl">5.0</span>,num<span class="op">=</span><span class="dv">300</span>) <span class="co"># 1 over x = (kT)/(hbar \omega_E)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>epsilon<span class="op">=</span><span class="fl">0.5</span><span class="op">+</span>np.divide(<span class="dv">1</span>,np.exp(<span class="fl">1.</span><span class="op">/</span>xEmin)<span class="op">-</span><span class="fl">1.</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>figE <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">7</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>figE.subplots_adjust(bottom<span class="op">=</span><span class="fl">0.25</span>,left<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>axE  <span class="op">=</span> figE.add_subplot(<span class="dv">111</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>axE.plot(xEmin,epsilon,linestyle<span class="op">=</span><span class="st">'-'</span>,linewidth<span class="op">=</span><span class="dv">2</span>,color<span class="op">=</span><span class="st">'mediumslateblue'</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>axE.axhline(y<span class="op">=</span><span class="fl">0.5</span>,color<span class="op">=</span><span class="st">'grey'</span>,linestyle<span class="op">=</span><span class="st">'dashed'</span>,alpha<span class="op">=</span><span class="fl">0.5</span>) <span class="co"># 0.5 = grondtoestandsenergie</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>axE.set_ylabel(<span class="vs">r"$\bf \overline{\epsilon} (\hbar \omega_E)$"</span>,fontsize<span class="op">=</span><span class="dv">21</span>,weight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>axE.set_xlabel(<span class="vs">r" $\bf x_E ^{-1} = \frac { k T}{\hbar \omega _E}$"</span>,fontsize<span class="op">=</span><span class="dv">21</span>,weight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>axE.set_title(<span class="vs">r"Harmonische Oscillator in warmtebad op $\bf T$"</span>,color<span class="op">=</span><span class="st">'darkolivegreen'</span>,fontsize<span class="op">=</span><span class="dv">17</span>,weight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>axE.set_ylim(<span class="op">-</span><span class="fl">0.15</span>,<span class="fl">5.2</span>) <span class="op">;</span> axE.set_xlim(<span class="op">-</span><span class="fl">0.15</span>,<span class="fl">5.</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>axE.locator_params(axis<span class="op">=</span><span class="st">'x'</span>,nbins<span class="op">=</span><span class="dv">7</span>) <span class="co"># control the number of x-axis ticks</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#ax1.legend(frameon=False,fontsize=22,ncol=1,loc='best')</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>figE.savefig(<span class="st">"FigHOEnergy.eps"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>figE.savefig(<span class="st">"FigHOEnergy.pdf"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.show(figE)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/var/folders/9s/8sbwt7bs0m15y39npx_sphrc0000gn/T/ipykernel_26249/3430146374.py:4: RuntimeWarning: overflow encountered in exp
+  epsilon=0.5+np.divide(1,np.exp(1./xEmin)-1.)
+findfont: Failed to find font weight bold for STIXSizeFiveSym, now using 400.
+findfont: Failed to find font weight bold for cmmi10, now using 400.
+findfont: Failed to find font weight bold for cmsy10, now using 400.
+findfont: Failed to find font weight bold for cmr10, now using 400.
+findfont: Failed to find font weight bold for cmtt10, now using 400.
+findfont: Failed to find font weight bold for cmti10, now using 400.
+findfont: Failed to find font weight bold for cmb10, now using 400.
+findfont: Failed to find font weight bold for cmss10, now using 400.
+findfont: Failed to find font weight bold for cmex10, now using 400.
+findfont: Failed to find font weight bold for DejaVu Sans Display, now using 400.
+The PostScript backend does not support transparency; partially transparent artists will be rendered opaque.</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="debye_files/figure-html/cell-3-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-5" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># figure with the occupation probabilities for range of values of n</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>values_of_n<span class="op">=</span>np.arange(<span class="dv">0</span>,<span class="dv">11</span>,<span class="dv">1</span>,dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>listofxEs<span class="op">=</span>[<span class="fl">0.1</span>,<span class="fl">0.2</span>,<span class="fl">0.4</span>,<span class="fl">0.8</span>,<span class="fl">1.6</span>]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>figpn <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">7</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>figpn.subplots_adjust(bottom<span class="op">=</span><span class="fl">0.25</span>,left<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>axpn  <span class="op">=</span> figpn.add_subplot(<span class="dv">111</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>axpn.set_ylabel(<span class="vs">r"Bezetting $\bf p_n$"</span>,fontsize<span class="op">=</span><span class="dv">21</span>,weight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>axpn.set_xlabel(<span class="vs">r"Kwantumgetal $\bf n$"</span>,fontsize<span class="op">=</span><span class="dv">21</span>,weight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>axpn.set_title(<span class="vs">r"Harmonische Oscillator in warmtebad op $\bf T$"</span>,color<span class="op">=</span><span class="st">'darkolivegreen'</span>,fontsize<span class="op">=</span><span class="dv">17</span>,weight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kk <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(listofxEs)):</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  xE<span class="op">=</span>listofxEs[kk]</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  pn<span class="op">=</span>np.exp(<span class="op">-</span>xE<span class="op">*</span>values_of_n)<span class="op">*</span>(<span class="dv">1</span><span class="op">-</span>np.exp(<span class="op">-</span>xE))</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  axpn.plot(values_of_n,pn,linestyle<span class="op">=</span>linestyles[kk],marker<span class="op">=</span><span class="st">'o'</span>,markersize<span class="op">=</span><span class="dv">5</span>,alpha<span class="op">=</span><span class="fl">0.5</span>,linewidth<span class="op">=</span><span class="dv">2</span>,color<span class="op">=</span>colors[kk],label<span class="op">=</span><span class="vs">r'$\bf x_E=$</span><span class="sc">{0:}</span><span class="vs">'</span>.<span class="bu">format</span>(xE))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>axpn.legend(loc<span class="op">=</span><span class="st">'best'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="debye_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>#Coupled oscillators (Debye model) in the elastic limit: <span class="math inline">\(C_V\)</span> and <span class="math inline">\(S\)</span> are functions of <span class="math inline">\(x_D\)</span></p>
+<p>Debye: $ {3 N k} = {x_D^3} _0 ^{x_D} {( e^x - 1 )^2 } ; ; ; ; ; {3 N k} = {x_D^3} <em>0 ^{x_D} {( e^x - 1 ) } - ( 1 - e^{-x</em>{D}} ) $</p>
+<p>variable <span class="math inline">\(x_D = \frac {\hbar \omega_D} {k T}\)</span></p>
+<p><span class="math inline">\(x_D = \frac {\Theta _D} {T}: \Theta _D\)</span> is the Debye temperature</p>
+<div id="cell-7" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># xD is an numpy array with xD values :)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> CVdebye(xD):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">def</span> debyeint(x):</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.multiply(np.power(x,<span class="fl">4.</span>),np.divide(np.exp(x),np.power(np.exp(x)<span class="op">-</span><span class="fl">1.</span>,<span class="fl">2.</span>)))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  integra<span class="op">=</span>np.zeros_like(xD)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(xD)):</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    xint<span class="op">=</span>np.linspace(<span class="fl">0.001</span>,xD[i],num<span class="op">=</span><span class="dv">100</span>,endpoint<span class="op">=</span><span class="va">True</span>) <span class="co"># do not start at exactly zero (divergence in the denominator)</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    integra[i]<span class="op">=</span>np.trapz(debyeint(xint),dx<span class="op">=</span>(xint[<span class="dv">1</span>]<span class="op">-</span>xint[<span class="dv">0</span>])) <span class="co"># do the integral from 0 to x_D</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> np.multiply(np.divide(<span class="fl">3.</span>,np.power(xD,<span class="fl">3.</span>)),integra)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Sdebye(xD):</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">def</span> Sdebyeint(x):</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.divide(np.power(x,<span class="fl">3.</span>),np.exp(x)<span class="op">-</span><span class="fl">1.</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  integra<span class="op">=</span>np.zeros_like(xD)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(xD)):</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    xint<span class="op">=</span>np.linspace(<span class="fl">0.001</span>,xD[i],num<span class="op">=</span><span class="dv">100</span>,endpoint<span class="op">=</span><span class="va">True</span>) <span class="co"># do not start at exactly zero (divergence in the denominator)</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    integra[i]<span class="op">=</span>np.trapz(Sdebyeint(xint),dx<span class="op">=</span>(xint[<span class="dv">1</span>]<span class="op">-</span>xint[<span class="dv">0</span>])) <span class="co"># do the integral from 0 to x_D</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> np.multiply(np.divide(<span class="fl">4.</span>,np.power(xD,<span class="fl">3.</span>)),integra)<span class="op">-</span>np.log(<span class="fl">1.</span><span class="op">-</span>np.exp(<span class="op">-</span>xD))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>#Uncoupled oscillators (Einstein model): <span class="math inline">\(C_V\)</span> and <span class="math inline">\(S\)</span> are functions of <span class="math inline">\(x_E\)</span></p>
+<p>Einstein: $ {3 N k} = {( e ^{x_E} -1 )^2} ; ; ; ; ; {3 N k} = {( e ^{x_E} -1 )} - ( 1 - e ^{- x_E} ) $</p>
+<p>Specific heat and entropy for a system of uncoupled oscillators with angular frequency <span class="math inline">\(\omega_E\)</span></p>
+<p>variable <span class="math inline">\(x_E = \frac {\hbar \omega_E} {k T}\)</span></p>
+<p><span class="math inline">\(x_E = \frac {\Theta _E} {T}: \Theta _E\)</span> is the Einstein temperature</p>
+<div id="cell-9" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># xE is an numpy array</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> CVeinstein(xE):</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.multiply(np.power(xE,<span class="fl">2.</span>),np.divide(np.exp(xE),np.power(np.exp(xE)<span class="op">-</span><span class="fl">1.</span>,<span class="fl">2.</span>)))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> Seinstein(xE):</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.divide(xE,(np.exp(xE)<span class="op">-</span><span class="fl">1.</span>))<span class="op">-</span>np.log(<span class="fl">1.</span><span class="op">-</span>np.exp(<span class="op">-</span>xE))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-10" class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># compute the specific heat and entropy in the two models (uncoupled and coupled oscillators)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>dT<span class="op">=</span><span class="fl">0.02</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>TOVERTHETAD<span class="op">=</span>np.arange(<span class="fl">0.01</span>,<span class="fl">2.5</span><span class="op">+</span>dT,dT) <span class="co"># start at small value above zero</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>CV3NK <span class="op">=</span>np.zeros_like(TOVERTHETAD) <span class="co"># Debye C_V / (3Nk)</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>CV3NK2<span class="op">=</span>np.zeros_like(TOVERTHETAD) <span class="co"># Einstein C_V / (3Nk)</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>CV3NK3<span class="op">=</span>np.zeros_like(TOVERTHETAD) <span class="co"># (Einstein C_V) / (Debye C_V)</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>S3NK <span class="op">=</span>np.zeros_like(TOVERTHETAD) <span class="co"># Debye S / (3Nk)</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>S3NK2<span class="op">=</span>np.zeros_like(TOVERTHETAD) <span class="co"># Einstein S / (3Nk)</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>S3NK3<span class="op">=</span>np.zeros_like(TOVERTHETAD) <span class="co"># (Einstein S) / (Debye S)</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>xx<span class="op">=</span>np.divide(<span class="fl">1.</span>,TOVERTHETAD)      <span class="co"># theta_D / T ; theta_E / T</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>CV3NK2<span class="op">=</span>CVeinstein(xx) <span class="op">;</span> S3NK2<span class="op">=</span>Seinstein(xx) <span class="co"># Einstein</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>integra[i] <span class="op">=</span> np.trapezoid(debyeint(xint), x<span class="op">=</span>xint)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>CV3NK3<span class="op">=</span>np.divide(CV3NK2,CV3NK) <span class="op">;</span> S3NK3<span class="op">=</span>np.divide(S3NK2,S3NK) <span class="co"># ratio of the two</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">AttributeError</span>                            Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[6]</span><span class="ansi-green-fg">, line 20</span>
+<span class="ansi-green-fg">     17</span> <span style="font-style:italic;color:rgb(95,135,135)">#</span>
+<span class="ansi-green-fg">     19</span> CV3NK2=CVeinstein(xx) ; S3NK2=Seinstein(xx) <span style="font-style:italic;color:rgb(95,135,135)"># Einstein</span>
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">20</span> CV3NK =CVdebye(xx)    ; S3NK =Sdebye(xx) <span style="font-style:italic;color:rgb(95,135,135)"># Debye</span>
+<span class="ansi-green-fg">     21</span> CV3NK3=np.divide(CV3NK2,CV3NK) ; S3NK3=np.divide(S3NK2,S3NK) <span style="font-style:italic;color:rgb(95,135,135)"># ratio of the two</span>
+
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[4]</span><span class="ansi-green-fg">, line 11</span>, in <span class="ansi-cyan-fg">CVdebye</span><span class="ansi-blue-fg">(xD)</span>
+<span class="ansi-green-fg">      9</span> <span style="font-weight:bold;color:rgb(0,135,0)">for</span> i <span style="font-weight:bold;color:rgb(175,0,255)">in</span> <span style="color:rgb(0,135,0)">range</span>(<span style="color:rgb(0,135,0)">len</span>(xD)):
+<span class="ansi-green-fg">     10</span>   xint=np.linspace(<span class="ansi-green-fg">0.001</span>,xD[i],num=<span class="ansi-green-fg">100</span>,endpoint=<span style="font-weight:bold;color:rgb(0,135,0)">True</span>) <span style="font-style:italic;color:rgb(95,135,135)"># do not start at exactly zero (divergence in the denominator)</span>
+<span class="ansi-green-fg">---&gt; </span><span class="ansi-green-fg">11</span>   integra[i]=<span class="ansi-yellow-bg">np</span><span class="ansi-yellow-bg">.</span><span class="ansi-yellow-bg">trapz</span>(debyeint(xint),dx=(xint[<span class="ansi-green-fg">1</span>]-xint[<span class="ansi-green-fg">0</span>])) <span style="font-style:italic;color:rgb(95,135,135)"># do the integral from 0 to x_D</span>
+<span class="ansi-green-fg">     13</span> <span style="font-weight:bold;color:rgb(0,135,0)">return</span> np.multiply(np.divide(<span class="ansi-green-fg">3.</span>,np.power(xD,<span class="ansi-green-fg">3.</span>)),integra)
+
+<span class="ansi-cyan-fg">File </span><span class="ansi-green-fg">~/Documents/VSC_macbook_tristan/.venv/lib/python3.13/site-packages/numpy/__init__.py:769</span>, in <span class="ansi-cyan-fg">__getattr__</span><span class="ansi-blue-fg">(attr)</span>
+<span class="ansi-green-fg">    762</span> <span style="font-weight:bold;color:rgb(0,135,0)">if</span> attr <span style="font-weight:bold;color:rgb(175,0,255)">in</span> __expired_attributes__:
+<span class="ansi-green-fg">    763</span>     <span style="font-weight:bold;color:rgb(0,135,0)">raise</span> <span style="font-weight:bold;color:rgb(215,95,95)">AttributeError</span>(
+<span class="ansi-green-fg">    764</span>         <span class="ansi-yellow-fg">f</span><span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">`np.</span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>attr<span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg">` was removed in the NumPy 2.0 release. </span><span class="ansi-yellow-fg">"</span>
+<span class="ansi-green-fg">    765</span>         <span class="ansi-yellow-fg">f</span><span class="ansi-yellow-fg">"</span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>__expired_attributes__[attr]<span style="font-weight:bold;color:rgb(175,95,135)">}</span><span class="ansi-yellow-fg">"</span>,
+<span class="ansi-green-fg">    766</span>         name=<span style="font-weight:bold;color:rgb(0,135,0)">None</span>
+<span class="ansi-green-fg">    767</span>     )
+<span class="ansi-green-fg">--&gt; </span><span class="ansi-green-fg">769</span> <span style="font-weight:bold;color:rgb(0,135,0)">raise</span> <span style="font-weight:bold;color:rgb(215,95,95)">AttributeError</span>(<span class="ansi-yellow-fg">f</span><span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">module </span><span style="font-weight:bold;color:rgb(175,95,135)">{</span><span class="ansi-blue-fg">__name__</span><span style="font-weight:bold;color:rgb(175,95,135)">!r}</span><span class="ansi-yellow-fg"> has no attribute </span><span style="font-weight:bold;color:rgb(175,95,135)">{</span>attr<span style="font-weight:bold;color:rgb(175,95,135)">!r}</span><span class="ansi-yellow-fg">"</span>)
+
+<span class="ansi-red-fg">AttributeError</span>: module 'numpy' has no attribute 'trapz'</pre>
+</div>
+</div>
+</div>
+<div id="cell-11" class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create the plots for CV with mathplotlib</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>fig1<span class="op">=</span>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">5</span>))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>ax1<span class="op">=</span>fig1.add_subplot(<span class="dv">111</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>fig1.subplots_adjust(bottom<span class="op">=</span><span class="fl">0.2</span>) <span class="co"># create room for x-axis label</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 1: C_V / ( 3 N k) versus \frac{T}{\Theta_D} and versus \frac{T}{\Theta _E}</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>ax1.plot(TOVERTHETAD, CV3NK, <span class="st">"g-"</span>, linewidth<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="vs">r'Debye theorie'</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>ax1.plot(TOVERTHETAD, CV3NK2, <span class="st">"r--"</span>, linewidth<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="vs">r'Einstein theorie'</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="vs">r'$x_D^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_D} \; \; \; \left(x_E^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_E} \right)$'</span>, fontsize<span class="op">=</span><span class="dv">20</span>,fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="vs">r'$C_V$/(3Nk)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>ax1.axhline(y<span class="op">=</span><span class="fl">1.</span>,color<span class="op">=</span><span class="st">'grey'</span>,linestyle<span class="op">=</span><span class="st">'dashed'</span>,alpha<span class="op">=</span><span class="fl">0.5</span>) <span class="co">#</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co"># add a legend and a title</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>ax1.legend(frameon<span class="op">=</span><span class="va">False</span>,fontsize<span class="op">=</span><span class="dv">22</span>,ncol<span class="op">=</span><span class="dv">1</span>,loc<span class="op">=</span><span class="st">'best'</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="vs">r'Soortelijke warmte vibraties in vaste stof (Einstein/Debye)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>plt.show(fig1)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span><span class="op">*</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 2: Verhouding C_V (Einstein) / C_V (Debye) versus T / Theta_D</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>fig2<span class="op">=</span>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">5</span>))</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>ax2<span class="op">=</span>fig2.add_subplot(<span class="dv">111</span>)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>fig2.subplots_adjust(bottom<span class="op">=</span><span class="fl">0.2</span>) <span class="co"># create room for x-axis label</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>ax2.plot(TOVERTHETAD, CV3NK3, <span class="st">"b-"</span>, linewidth<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="vs">r'Einstein/ Debye theorie'</span>)</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="vs">r'$x_D^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_D} \; \; \; \left(x_E^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_E} \right)$'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="vs">r'$C_V$ (Einstein)/ $C_V$ (Debye)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="vs">r'Soortelijke warmte vibraties in vaste stof (Einstein/Debye)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>ax2.axhline(y<span class="op">=</span><span class="fl">1.</span>,color<span class="op">=</span><span class="st">'grey'</span>,linestyle<span class="op">=</span><span class="st">'dashed'</span>,alpha<span class="op">=</span><span class="fl">0.5</span>) <span class="co">#</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>plt.show(fig2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="cell-12" class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create the plots for the entropy S with mathplotlib</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>fig3<span class="op">=</span>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">5</span>))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>ax3<span class="op">=</span>fig3.add_subplot(<span class="dv">111</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>fig3.subplots_adjust(bottom<span class="op">=</span><span class="fl">0.25</span>) <span class="co"># create room for x-axis label</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 3: S/ ( 3 N k) versus \frac{T}{\Theta_D} and versus \frac{T}{\Theta _E}</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>ax3.plot(TOVERTHETAD, S3NK, <span class="st">"g-"</span>, linewidth<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="vs">r'Debye theorie'</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>ax3.plot(TOVERTHETAD, S3NK2, <span class="st">"r--"</span>, linewidth<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="vs">r'Einstein theorie'</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>ax3.set_xlabel(<span class="vs">r'$x_D^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_D} \; \; \; \left(x_E^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_E} \right)$'</span>, fontsize<span class="op">=</span><span class="dv">20</span>,fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>ax3.set_ylabel(<span class="vs">r'$S$/(3Nk)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># add a legend and a title</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>ax3.legend(frameon<span class="op">=</span><span class="va">False</span>,fontsize<span class="op">=</span><span class="dv">22</span>,ncol<span class="op">=</span><span class="dv">1</span>,loc<span class="op">=</span><span class="st">'best'</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>ax3.set_title(<span class="vs">r'Entropie van vibraties in een vaste stof (Einstein/Debye)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>plt.show(fig3)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>fig3.savefig(<span class="st">'EntropyEinsteinDebye.eps'</span>,<span class="bu">format</span><span class="op">=</span><span class="st">'eps'</span>, dpi<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span><span class="op">*</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Figure 4: Verhouding S (Einstein) / S (Debye) versus T / Theta_D</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>fig4<span class="op">=</span>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">5</span>))</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>ax4<span class="op">=</span>fig4.add_subplot(<span class="dv">111</span>)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>fig4.subplots_adjust(bottom<span class="op">=</span><span class="fl">0.25</span>) <span class="co"># create room for x-axis label</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>ax4.plot(TOVERTHETAD, S3NK3, <span class="st">"b-"</span>, linewidth<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="vs">r'Einstein/ Debye theorie'</span>)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>ax4.set_xlabel(<span class="vs">r'$x_D^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_D} \; \; \; \left(x_E^{-1} = \frac</span><span class="sc">{T}</span><span class="vs">{\Theta_E} \right)$'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>ax4.set_ylabel(<span class="vs">r'$S$ (Einstein)/ $S$ (Debye)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>ax4.axhline(y<span class="op">=</span><span class="fl">1.</span>,color<span class="op">=</span><span class="st">'grey'</span>,linestyle<span class="op">=</span><span class="st">'dashed'</span>,alpha<span class="op">=</span><span class="fl">0.5</span>) <span class="co">#</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>ax4.set_title(<span class="vs">r'Entropie van vibraties in een vaste stof (Einstein/Debye)'</span>, fontsize<span class="op">=</span><span class="dv">20</span>, fontweight<span class="op">=</span><span class="st">'bold'</span>)</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>plt.show(fig4)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>fig4.savefig(<span class="st">'EntropyRatioEinsteinDebye.eps'</span>,<span class="bu">format</span><span class="op">=</span><span class="st">'eps'</span>, dpi<span class="op">=</span><span class="dv">1000</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button,
+        { trigger: "manual",
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config);
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined;
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          }
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

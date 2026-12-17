@@ -7,11 +7,16 @@ ii) Hoofdstuk 7: paragraaf 7.1, paragraaf 7.2.1 en paragraaf 7.2.3
 iii) Hoofdstuk 8 tot en met Hoofdstuk 10: volledig buiten paragraaf 10.5
 iv) Hoofdstukken 11 en 12: volledig
 v) Hoofdstuk 13: paragrafen 13.1, 13.2, 13.3
-vi) Appendix A en Appendix
+vi) Appendix A en Appendix B
 
 ## Verzameling van de afleidingen:
 
+- **H1**
+  - [ ] **1.1:** Thermische begrippen, temperatuur en thermisch evenwicht
+  - [ ] **1.2:** Eerste hoofdwet van de thermodynamica en infinitesimale warmte- en arbeidsdifferentialen
+  - [ ] **1.3:** Reversibele en irreversibele processen
 - **H2**
+  - [ ] **2.2:** Statistisch gewicht van een macrotoestand
   - [ ] **2.3:** Afleiding equivalente definitie entropie Eq. (2.11)
   - [ ] **2.3:** Eigenschappenn van Entropie (extensief, entropie vs temperatuur, entropie vs druk, entropie vs chemische potentiaal)
   - [ ] **2.4:** Schottky defecten in functie van temperatuur
@@ -21,17 +26,20 @@ vi) Appendix A en Appendix
   - [ ] **2.6:** Gevolgen van Liouville theorema
   - [ ] **2.7:** Systeem in warmtebad theorie Pg. (30-33)
   - [ ] **2.7:** Veralgemening entropie
+  - [ ] **2.8:** Entropie $S=-k\sum_r p_r\ln p_r$ en variatie van entropie bij kleine kansveranderingen
+  - [ ] **2.8:** Afleiding van de Boltzmann-distributie via maximalisatie van de entropie / principle of maximum entropy
+  - [ ] **2.8:** Energiefluctuaties, equivalentie $\langle(\Delta E)^2\rangle=kT^2C_V$ en afname met $N$
 - **H3**
-  - [ ] **3.1:** Curie's Wet Eq. (3.11)
+  - [ ] **3.1:** Curie's Wet Eq. (3.11) (magnetische susceptibiliteit $\chi_T$)
   - [ ] **3.2:** Warmtecapaciteit van een paramagneet $C_H$ en entropie
   - [ ] **3.3:** Voorwaarden negatieve temperaturen
 - **H4**
   - [ ] **4.1:** Eerste wet voor infinitesimale veranderingen
   - [ ] **4.2:** Clausius ongelijkheid
-  - [ ] **4.3:** Helmholtz vrije energie $F$ en evenwichtsvoorwaarde
-  - [ ] **4.4:** Gibbs vrije energie $G$ en evenwichtsvoorwaarde ($T,P,N$)
-  - [ ] **4.4:** Vrije enthalpie $H$ en evenwichtsvoorwaarde ($S,P,N$)-systeem
-  - [ ] **4.5:** 3e wet van de thermodynamica?
+  - [X] **4.3:** Helmholtz vrije energie $F$ en evenwichtsvoorwaarde ($T,V,N$)-systeem
+  - [X] **4.4:** Gibbs vrije energie $G$ en evenwichtsvoorwaarde ($T,P,N$)-systeem
+  - [X] **4.4:** Vrije enthalpie $H$ en evenwichtsvoorwaarde ($S,P,N$)-systeem
+  - [ ] **4.5:** Derde wet van de thermodynamica en de nulpuntslimiet van $S$
 - **H5**
   - [ ] **5.2:** Model einstein
   - [ ] **5.3:** Model Debye
@@ -42,7 +50,7 @@ vi) Appendix A en Appendix
   - [ ] **6.3:** Geldigheidscriterium voor klassiek regime.
   - [ ] **6.4:** Toestandsvergelijking van een ideaal klassiek gas.
   - [ ] **6.5:** Entropie van een ideaal klassiek gas.
-  - [ ] **6.6:** Maxwell snelheidsverdeling van een ideaal klassiek gas??
+  - [ ] **6.6:** Afleiding Maxwell snelheidsverdeling van een ideaal klassiek gas
   - [ ] **6.7:** Partitiefunctie reel gas met interacties
   - [ ] **6.7:** $F$ en $P$ van een reel gas met interacties
   - [ ] **6.7:** **Harde put potentiaal!!**
@@ -50,6 +58,7 @@ vi) Appendix A en Appendix
   - [ ] **7.2.1:** Gesloten uitdrukking voor gemiddelde waarde $\bar{h}$ Eq. (7.3)
   - [ ] **7.2.3:** De drukvergelijking Eq. (7.18)
 - **H8**
+  - [ ] **8.2:** Statistiek van een ideaal kwantumgas in het $(T,V,N)$-systeem
   - [ ] **8.3:** Partitiefunctie van een ideaal kwantumgas Eq. (8.13) ? (klein)
   - [ ] **8.4:** Bewijs positief definitiet van dichtheidsmatrix Eq. (8.25)
   - [ ] **8.4:** Equivalent Liouville (tijdsevolutie vd faseruimtedichtheid) Eq. (8.26-8.27)
@@ -58,33 +67,53 @@ vi) Appendix A en Appendix
   - [ ] **9.3:** Afleiding Stralingswet van Planck
   - [ ] **9.3:** Wet van Stefan-Boltzmann
   - [ ] **9.3:** Vrije energie en druk van fotonengas
+  - [ ] **9.4:** Eigenschappen van een zwarte straler, waaronder $P\sim T^4$
 - **H10**
   - [ ] **10.1:** Afleiding van de Gibbs of Groot-Canonische distributiefunctie
+  - [ ] **10.1:** Betekenis van $p_{Nr}=e^{\beta(\mu N-E_{Nr})}/\mathcal Z$ en link met maximum entropy
   - [ ] **10.2:** Afleiding van de Fermi-Dirac distributiefunctie
   - [ ] **10.2:** Afleiding van de Bose-Einstein distributiefunctie
   - [ ] **10.2:** Klassieke limiet van de Fermi-Dirac en Bose-Einstein distributiefuncties (Maxwell-Boltzmann distributiefunctie)
   - [ ] **10.2:** Fluctuaties in bezettingsgetallen in een ideaal kwantumgas
   - [ ] **10.3:** Afleiding: Veralgemening $dE = TdS - PdV$
   - [ ] **10.3:** Grootpotentiaal $\Phi$ herschreven
+  - [ ] **10.3:** Entropie $S=-k\sum_{Nr}p_{Nr}\ln p_{Nr}$ in het $(T,V,\mu)$-systeem
+  - [ ] **10.3:** Relaties $\Phi=-kT\ln\mathcal Z=-PV=E-TS-\mu N$
+  - [ ] **10.3:** Afleiding van $N$, $P$ en $\Delta N$ uit $\ln\mathcal Z$ respectievelijk $\Phi$
   - [ ] **10.4:** Toestandsvergelijking ideaal kwantumgas (niet-relativistisch limiet)
 - **H11**
   - [ ] **11.1:** Afleiding Fermi energie $\epsilon_F > 0$
   - [ ] **11.2:** Afleiding Toestandsvergelijking ideaal Fermi gas
+  - [ ] **11.2:** Afleiding van $f_{3/2}(z)$ en $f_{5/2}(z)$ en hun kleine- en grote-$z$-limieten
+  - [ ] **11.2:** Kleine-$z$-limiet van de toestandsvergelijking
+  - [ ] **11.2:** Grote-$z$-limiet van de toestandsvergelijking
   - [ ] **11.3:** Contributie elektronen aan de warmtecapaciteit van een metaal
+  - [ ] **11.3:** Sommerfeld-benadering voor lage temperaturen
   - [ ] **11.4:** $\mu_+ (N_+,T,V) = \mu_- (N_-,T,V)$ bij thermisch evenwicht
   - [ ] **11.4:** Kleine magnetisatie $P$ (Pauli paramagnetisme)
+  - [ ] **11.4:** Afleiding van de Pauli-magnetisatiedichtheid
   - [ ] **11.5:** Toestandsvergelijking $M(R)$ van witte dwergen (Sterrenkunde AHH afleiding)
 - **H12**
   - [ ] **12.1:** BE energieverdeling
-  - [ ] **12.1:** Aantal deeltjes in grondtoestand voor $T<T_c$
+  - [ ] **12.1:** Aantal deeltjes in grondtoestand voor $T<T_c$: $N_1/N=1-(T/T_c)^{3/2}$
+  - [ ] **12.1:** Afleiding van de condensatietemperatuur $T_c$
   - [ ] **12.1:** Totale energie BE gas + geval $T \le T_c $ + $C_V$ bij $T \le T_c $.
   - [ ] **12.2:** Toestandsvergelijking ideaal BE gas
   - [ ] **12.3:** Soortelijke warmte van een ideaal BE gas ($z$-afhankelijkheid van $C_V$); Entropie van een ideaal BE gas
-  - [ ] **12.4:** BE condensaat?
-  - [ ] **12.5:** Supervloeibaarheid?
+  - [ ] **12.4:** BE condensaat in dunne atomaire gassen
+  - [ ] **12.5:** Supervloeibaarheid
 - **H13**
   - [ ] **13.1:** Clausius-Clapeyron vergelijking
+  - [ ] **13.2:** Algemene Ising-partitiefunctie met verklaring van alle symbolen
+  - [ ] **13.2:** Limiet $J_0=0$: partitiefunctie en magnetisatie van een paramagneet
   - [ ] **13.3:** Partitiefunctie van 1D Ising systeem + eigenwaarden transfermatrix; limiet verdwijnend extern magnetisch veld $B \to 0$; Spin-spin correlatiefunctie $G(r)$ uitgewerkt; Partitiefunctie van 1D Ising systeem herleid + de limietgevallen; Correlatielengte $\xi$ uit $G(r)$ afgeleid voor grote $N$ + limiet geval $N \to \infty$.
+- **Appendix A**
+  - [ ] **A.1:** Aantal staande-golfoplossingen in een volume $V$
+  - [ ] **A.2:** Toestandsdichtheid voor elastische golven in een continu medium
+- **Appendix B**
+  - [ ] **B.1:** Gaussische integralen
+  - [ ] **B.2:** Volume van een $n$-dimensionale bol met straal $R$
+  - [ ] **B.3:** Dichtheid der toestanden voor $3N$ translationele vrijheidsgraden
 
 # Statistische Fysica: theorievragen en bewijzen 2012–2025
 
@@ -184,7 +213,13 @@ Gevraagd in 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2013, 2012.
 > In welke systemen (met welke variabelen) we welke eenheden we moeten maximaliseren of minimaliseren:
 >
 > - **$(T,V,N)$-systeem**: $F = E - TS$ minimaliseren!
->   Thermische golflengte: $\lambda = \frac{h}{\sqrt{2\pi m k T}}$ **Vanbuiten kennen!**
+> - **$(T,P,N)$-systeem**: $G = E - TS - PV$ minimaliseren!
+> - **$(S,P,N)$-systeem**: $H = E + PV - TS$ minimaliseren!
+> - **$(E,V,N)$-systeem**: $S$ maximaliseren!
+> - **$(T,V,\mu)$-systeem**: $\Phi = E - TS - \mu N$ minimaliseren!
+> - **$(T,P,\mu)$-systeem**: $\Phi = E - TS - \mu N$ minimaliseren!
+
+> Thermische golflengte: $\lambda = \frac{h}{\sqrt{2\pi m k T}}$ **Vanbuiten kennen!**
 
 > *Strijdplan*
 >
@@ -204,11 +239,15 @@ Gevraagd in 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2013, 2012.
 
 ### Interessant:
 
+> Onderscheidbaarheid is gegarandeerd wanneer de deeltjes zich op een welbepaalde rooosterplaats bevinden. Als de deeltjes zich vrij kunnen bewegen, is er geen onderscheidbaarheid en moeten we de partitiefunctie delen door $N!$.
+
 > - Fugaciteit $z = e^{\beta \mu}$:
 >   Ideaal Fermigas: $0 \leq z \leq + \infty$
 >   Ideaal Bosegas: $0 \leq z \leq 1$ (anders divergeert $g_{3/2}(z)$ en $g_{5/2}(z)$)
 >   **kleine $z$ correspondeert met het klassieke regime**
 >   **$z \to 1$ voor BE en $z \gg 1$ voor FD correspondeert met extreem kwantumregime**
+
+> - $e^x\approx 1+ x \qquad x \ll 1$
 
 ---
 
