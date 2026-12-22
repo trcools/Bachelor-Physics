@@ -500,7 +500,6 @@ Correct! (achter dat ik heb ondervonden dat ik de kettingregel van \(\frac{de^{i
     \caption{Imaginary part van \(f(z) = \log(z)\) over de eenheidschijf.}
     \label{fig:h4-4.6_oef2}
 \end{figure}
-
 \section{Oefeningen Hoofdstuk 5}
 \subsection{Sequences and Series}
 \subsubsection{Oefening 1}
@@ -611,7 +610,6 @@ i) Bijna juist, alleen de conclusie is fout.\\
 a) Fout! (vraag niet goed gelezen)\\
 b) Correct!\\
 c) Correct, mits een tekenfout in de berekening.\\
-
 \section{Oefeningen Hoofdstuk 6}
 \subsection{The Residuee Theorem}
 \subsubsection{Oefening 1}
@@ -815,7 +813,6 @@ Gelukt!
 Poging 2 fout HUHHGGG??
 \(\frac{1}{n!}\) vergeten in de formule. (Domme foutjes gemaakt)
 
-
 \subsection{Improper Integrals Involving Trigonometric Functions}
 \subsubsection{Oefening 1}
 a) Gelukt! (Ik kom het juiste antwoord uit)\\
@@ -839,20 +836,122 @@ a) Ik kom \(\frac{\pi i}{2}\) uit. (Correct!)\\
 b) Ik kom \(\frac{3\pi i}{8}e^{3i}\) uit. (Correct!)\\
 c) 0? (Correct!)\\
 d) Fout!
+\begin{align*}
+\lim_{r \to 0^+} \int_{S_r} f(z)\,dz
+&= \lim_{r \to 0^+} \int_{\pi}^{2\pi} \left( \frac{\operatorname{Res}(f,0)}{z} + g(z) \right) (-iz\,d\theta) \\
+&= \operatorname{Res}(f,0) \int_{\pi}^{2\pi} (-i)\,d\theta + 0 \\
+&= -i(2\pi - \pi)\operatorname{Res}(f,0) \\
+&= -i(\pi)(1) = -\pi i
+\end{align*}
+
+
 \subsubsection{Oefening 2}
 a) Niet gevonden, ik kom \(\pi i e^{-2i}\) uit.\\
 Blijkbaar is dit correct! (dus dan toch gevonden?)\\
-b) nog te doen\\
-c) nog te doen\\
+Poging 2: Nu heb ik heb om de juiste manier gevonden!\\
+b) Correct!
+c) \textbf{Fout!!}\\
 \begin{figure}[ht!]
     \includegraphics[width=0.55\textwidth]{figuren-voor-oef/H6-6.5-oef2-contour.jpg}
     \caption{Contour voor oefening 6.5.2(c).}
 \end{figure}
-d) nog te doen\\
-e) nog te doen\\
-f) nog te doen\\
+
+
+% Herleiding via evenness en overgang naar het complexe vlak
+\[
+I = \int_{0}^{\infty} \frac{\sin(2x)}{x(x^2+1)^2}\,dx
+  = \frac{1}{2}\,\operatorname{Im}\!\left(
+      \operatorname{PV}\int_{-\infty}^{\infty} \frac{e^{2ix}}{x(x^2+1)^2}\,dx
+    \right),
+  \qquad f(z) = \frac{e^{2iz}}{z(z^2+1)^2}.
+\]
+
+% Stuksgewijze parameterisatie van de gesloten contour Gamma (0 < epsilon < 1 < R)
+\[
+\Gamma = \gamma_1 + \gamma_2 + \gamma_3 + \gamma_4,
+\]
+\begin{align*}
+\gamma_1(t) &= t, & t &\in [-R, -\varepsilon], & dz &= dt, \\
+\gamma_2(t) &= \varepsilon e^{i(\pi - t)}, & t &\in [0, \pi], & dz &= -i\varepsilon e^{i(\pi - t)}\,dt, \\
+\gamma_3(t) &= t, & t &\in [\varepsilon, R], & dz &= dt, \\
+\gamma_4(t) &= R e^{it}, & t &\in [0, \pi], & dz &= i R e^{it}\,dt.
+\end{align*}
+
+% Resulterende integraaldecompositie (toegepast in het limietproces epsilon -> 0+, R -> infty)
+\[
+\oint_{\Gamma} f(z)\,dz
+= \int_{-R}^{-\varepsilon} f(t)\,dt
+  + \int_{0}^{\pi} f\!\left(\varepsilon e^{i(\pi - t)}\right)\!\left(-i\varepsilon e^{i(\pi - t)}\right)dt
+  + \int_{\varepsilon}^{R} f(t)\,dt
+  + \int_{0}^{\pi} f\!\left(R e^{it}\right)\!\left(i R e^{it}\right)dt
+= 2\pi i\,\operatorname{Res}_{z=i} f(z).
+\]
+
+% Limietgedrag van de bogen (ML-estimate op gamma_4 i.p.v. Jordan's Lemma volstaat)
+\[
+\left|\int_{\gamma_4} f(z)\,dz\right|
+  \le \frac{\pi R}{R(R^2-1)^2}
+  = \frac{\pi}{(R^2-1)^2} \xrightarrow{R \to \infty} 0,
+\qquad
+\lim_{\varepsilon \to 0^+} \int_{\gamma_2} f(z)\,dz
+  = -i\pi\,\operatorname{Res}_{z=0} f(z) = -i\pi.
+\]
+
+% 1-parameter (met I(0) = 0, I''(0) = 0, I'(alpha) -> 0 voor alpha -> infty)
+\[
+I(\alpha) = \int_{0}^{\infty} \frac{\sin(\alpha x)}{x(x^2+1)^2}\,dx \quad (\alpha \ge 0),
+\qquad
+\left(1 - \frac{d^2}{d\alpha^2}\right) I'(\alpha)
+  = \int_{0}^{\infty} \frac{\cos(\alpha x)}{x^2+1}\,dx
+  = \frac{\pi}{2} e^{-\alpha}.
+\]
+
+% 2-parameter alternatief (beta > 0, alpha >= 0)
+\[
+J(\alpha,\beta) = \int_{0}^{\infty} \frac{\sin(\alpha x)}{x(x^2+\beta^2)}\,dx
+\implies
+I(\alpha) = -\left.\frac{1}{2\beta}\frac{\partial J(\alpha,\beta)}{\partial \beta}\right|_{\beta=1},
+\qquad I = I(2).
+\]
+
+d) Juist, maar ik snap mijn werkwijze nog niet helemaal.\\
+e) Fout!\\
+f) Correct!\\
 \subsection{Integrals Involving Multivalued Functions}
 \subsubsection{Oefening 1}
+a)
+\begin{align*}
+    i &= e^{i\frac{\pi}{2}} \implies \sqrt{i} = e^{i\frac{\pi}{4}} = \frac{\sqrt{2}}{2} + i\frac{\sqrt{2}}{2}\\
+-i &= e^{-i\frac{\pi}{2}} \implies \sqrt{-i} = e^{-i\frac{\pi}{4}} = \frac{\sqrt{2}}{2} - i\frac{\sqrt{2}}{2}\\
+\sqrt{i} - \sqrt{-i} &= \left(\frac{\sqrt{2}}{2} + i\frac{\sqrt{2}}{2}\right) - \left(\frac{\sqrt{2}}{2} - i\frac{\sqrt{2}}{2}\right) = i\sqrt{2}
+\end{align*}
+
+\textbf{Nog niet gevonden!!}\\
+b) Correct, maar mis omgevormd..\\
+c) Gelukt, maar moet nog verder uitschrijven.\\
+% 1. Schrijf -9 in polaire vorm met arg(-9) = \pi
+$$(-9)^{\alpha - 1} = \left(9 e^{i\pi}\right)^{\alpha - 1} = 9^{\alpha - 1} e^{i\pi\alpha} e^{-i\pi} = -9^{\alpha - 1} e^{i\pi\alpha}
+$$
+% 2. Substitueer in de teller
+$$\frac{2\pi i \alpha (-9)^{\alpha - 1}}{1 - e^{2\pi i \alpha}} = \frac{-2\pi i \alpha 9^{\alpha - 1} e^{i\pi\alpha}}{1 - e^{2\pi i \alpha}}
+$$
+% 3. Deel teller en noemer door e^{i\pi\alpha} en werk het minteken weg
+$$= \frac{-2\pi i \alpha 9^{\alpha - 1}}{e^{-i\pi\alpha} - e^{i\pi\alpha}} = \frac{2\pi i \alpha 9^{\alpha - 1}}{e^{i\pi\alpha} - e^{-i\pi\alpha}}
+$$
+% 4. Gebruik Euler's formula: \sin(\pi\alpha) = \frac{e^{i\pi\alpha} - e^{-i\pi\alpha}}{2i}
+$$= \frac{9^{\alpha - 1} \pi \alpha}{\left(\frac{e^{i\pi\alpha} - e^{-i\pi\alpha}}{2i}\right)} = \frac{9^{\alpha - 1} \pi \alpha}{\sin(\pi\alpha)}
+$$
+d) Fout!
+e) Bijna\\
+
+\subsubsection{Oefening 2}
+Fout! (packman contour gebruiken).
+
+\subsubsection{oefening 3}
+Bijna.
+
+\subsubsection{oefening 4}
+Dogbone contour gebruiken.
 
 \section{Oefeningen Hoofdstuk 7}
 \subsection{Finite Fourier Transforms}
